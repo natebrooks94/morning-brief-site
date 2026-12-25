@@ -172,6 +172,13 @@ article.item, .mbrief li, .status { overflow-wrap: anywhere; }
 .closures strong { color: var(--fg); font-weight: 600; }
 /* Madrid Corner is the phrase only now (no place of the day). */
 .madrid { grid-template-columns: minmax(0, 1fr); }
+/* Comment box */
+.feedback { margin-top: 40px; font-family: var(--font-ui); }
+.feedback label { display: block; font-size: .85rem; color: var(--muted); line-height: 1.5; margin: 8px 0; }
+.feedback textarea { display: block; width: 100%; font: 16px/1.5 var(--font-ui); color: var(--fg); background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 2px; padding: 10px 12px; resize: vertical; }
+.feedback button { margin: 12px 12px 0 0; min-height: 44px; padding: 0 22px; font: 600 .85rem var(--font-ui); color: var(--bg); background: var(--accent-text); border: 0; border-radius: 2px; cursor: pointer; }
+.feedback textarea:focus-visible, .feedback button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.feedback .hint { font-size: .75rem; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -971,6 +978,17 @@ article.item, .mbrief li, .status { overflow-wrap: anywhere; }
         </div>
       </div>
     </details>
+  </section>
+
+  <section class="feedback" id="feedback">
+    <h3 class="sub">Comments</h3>
+    <form action="https://github.com/natebrooks94/morning-brief/issues/new" method="get" target="_blank" rel="noreferrer">
+      <input type="hidden" name="title" value="Brief feedback: #50, Friday, December 25, 2026">
+      <label for="fb">What should be different? More of something, less of something, a mistake, a source to add.</label>
+      <textarea id="fb" name="body" rows="4" maxlength="1500" required></textarea>
+      <button type="submit">Send</button>
+      <span class="hint">Opens a private note on GitHub. Tap Create there to finish.</span>
+    </form>
   </section>
 
   <footer>Built from the sources in config/sources.yaml. Facts, numbers and links come only from this run. Quotes are kept short; everything else is summarized.</footer>
