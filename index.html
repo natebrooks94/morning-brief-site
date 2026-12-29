@@ -47,7 +47,6 @@ a { color: var(--accent-text); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; border-radius: 2px; }
 .wrap { max-width: 1080px; margin: 0 auto; }
-.mono { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
 
 /* Dateline + nameplate */
 .dateline { display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; font-family: var(--font-ui); font-size: .75rem; color: var(--muted); padding-block: 14px 10px; border-bottom: 1px solid var(--rule); }
@@ -126,22 +125,12 @@ summary { cursor: pointer; padding: 12px 0; font-family: var(--font-ui); font-si
 details .inner { padding: 0 0 14px; }
 footer { margin-top: 56px; font-family: var(--font-ui); font-size: .72rem; color: var(--muted); border-top: 3px double var(--rule-strong); padding-top: 12px; text-align: center; }
 /* Madrid corner */
-.madrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px; margin-top: 18px; }
-@media (max-width: 760px) { .madrid { grid-template-columns: 1fr; gap: 20px; } }
+.madrid { margin-top: 18px; }
 .phrase { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; align-self: start; }
 .phrase .es { font-family: var(--font-head); font-size: 1.7rem; font-weight: 600; line-height: 1.2; margin: 6px 0 4px; }
 .phrase .say { font-family: var(--font-ui); font-size: .8rem; color: var(--muted); letter-spacing: .02em; }
 .phrase .en { font-family: var(--font-head); font-style: italic; font-size: 1.1rem; color: var(--body); margin: 10px 0 8px; }
 .phrase .note { font-family: var(--font-ui); font-size: .85rem; color: var(--muted); line-height: 1.55; margin: 0; }
-.place figure { margin: 0; }
-.place img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; max-width: 100%; }
-.place figcaption { font-family: var(--font-ui); font-size: .7rem; color: var(--muted); padding-top: 6px; }
-.place h3 { font-family: var(--font-head); font-weight: 600; font-size: 1.32rem; line-height: 1.25; margin: 6px 0 6px; }
-.place p { margin: 0 0 10px; color: var(--body); }
-.place .label { display: block; margin-top: 14px; }
-.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; font-family: var(--font-ui); font-size: .82rem; color: var(--body); margin: 10px 0; }
-.facts dt { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: .66rem; letter-spacing: .08em; padding-top: 3px; }
-.facts dd { margin: 0; }
 .mbrief { list-style: none; margin: 8px 0 0; padding: 0; display: grid; }
 .mbrief li { padding-block: 12px; border-bottom: 1px solid var(--rule); color: var(--body); max-width: 70ch; }
 .mbrief li:last-child { border-bottom: 0; }
@@ -150,15 +139,15 @@ footer { margin-top: 56px; font-family: var(--font-ui); font-size: .72rem; color
 .log-sec { margin-top: 56px; }
 .log-sec details + details { margin-top: 0; border-top: 0; }
 .log-sec .note { font-family: var(--font-ui); font-size: .78rem; color: var(--muted); margin: 0 0 8px; }
-/* Update button */
 .upd { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-.update-btn { font-family: var(--font-ui); font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-text); background: transparent; border: 1px solid var(--rule-strong); border-radius: 2px; padding: 3px 9px; cursor: pointer; }
-.update-btn:hover:not(:disabled) { border-color: var(--accent-text); }
-.update-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
-.update-btn:disabled { opacity: .55; cursor: default; }
-.update-msg { color: var(--muted); }
-.update-msg.warn { color: var(--amber); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Comment box */
+.feedback { margin-top: 40px; font-family: var(--font-ui); }
+.feedback label { display: block; font-size: .85rem; color: var(--muted); line-height: 1.5; margin: 8px 0; }
+.feedback textarea { display: block; width: 100%; font: 16px/1.5 var(--font-ui); color: var(--fg); background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 2px; padding: 10px 12px; resize: vertical; }
+.feedback button { margin: 12px 12px 0 0; min-height: 44px; padding: 0 22px; font: 600 .85rem var(--font-ui); color: var(--bg); background: var(--accent-text); border: 0; border-radius: 2px; cursor: pointer; }
+.feedback textarea:focus-visible, .feedback button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.feedback .hint { font-size: .75rem; color: var(--muted); }
 
 /* Code-version fixes: keep item columns at screen width on phones. */
 .items { grid-template-columns: minmax(0, 1fr); }
@@ -170,35 +159,26 @@ article.item, .mbrief li, .status { overflow-wrap: anywhere; }
 .closures { margin-top: 24px; }
 .closures ul { margin: 4px 0 0; padding-left: 18px; }
 .closures strong { color: var(--fg); font-weight: 600; }
-/* Madrid Corner is the phrase only now (no place of the day). */
-.madrid { grid-template-columns: minmax(0, 1fr); }
-/* Comment box */
-.feedback { margin-top: 40px; font-family: var(--font-ui); }
-.feedback label { display: block; font-size: .85rem; color: var(--muted); line-height: 1.5; margin: 8px 0; }
-.feedback textarea { display: block; width: 100%; font: 16px/1.5 var(--font-ui); color: var(--fg); background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 2px; padding: 10px 12px; resize: vertical; }
-.feedback button { margin: 12px 12px 0 0; min-height: 44px; padding: 0 22px; font: 600 .85rem var(--font-ui); color: var(--bg); background: var(--accent-text); border: 0; border-radius: 2px; cursor: pointer; }
-.feedback textarea:focus-visible, .feedback button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
-.feedback .hint { font-size: .75rem; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="dateline"><span><b>Friday, December 25, 2026</b> · Chicago</span><span class="upd">Updated 6:12 AM CT · Brief #50</span></div>
+  <div class="dateline"><span><b>Tuesday, December 29, 2026</b> · Chicago</span><span class="upd">Updated 4:04 PM CT · Brief #54</span></div>
   <header class="mast">
     <h1>The Morning Brief</h1>
     <div class="tagline">Iran · News · Markets · Tech · Sports · Music · Chicago</div>
   </header>
-  <div class="banner ok"><b>All sources loaded.</b> Read 853 X posts from 11 Lists, 4 newsletters, 822 headlines.</div>
+  <div class="banner"><b>2 things to know.</b> Read 816 X posts from 10 Lists, 5 newsletters, 826 headlines. <ul><li>X Lists that opened but showed no posts: News.</li> <li>Feeds that didn't load: Google News (European energy): ReadTimeout, Axios Chicago (via Google News): no entries, Madrid Secreto: ReadTimeout.</li></ul></div>
 
   <div class="ticker" role="list" aria-label="Markets at the latest close">
-    <div class="tick" role="listitem"><div class="k">S&amp;P 500</div><div class="v">7,430.93</div><div class="d up">+0.71%</div></div>
-    <div class="tick" role="listitem"><div class="k">Nasdaq Comp</div><div class="v">25,187.15</div><div class="d up">+0.63%</div></div>
-    <div class="tick" role="listitem"><div class="k">Dow</div><div class="v">50,539.15</div><div class="d up">+0.86%</div></div>
-    <div class="tick" role="listitem"><div class="k">10-yr yield</div><div class="v">5.03%</div><div class="d flat">+0 bp</div></div>
-    <div class="tick" role="listitem"><div class="k">WTI</div><div class="v">$80.93</div><div class="d down">-0.44%</div></div>
-    <div class="tick" role="listitem"><div class="k">Brent</div><div class="v">$88.22</div><div class="d down">-2.68%</div></div>
+    <div class="tick" role="listitem"><div class="k">S&amp;P 500</div><div class="v">7,393.40</div><div class="d down">-0.34%</div></div>
+    <div class="tick" role="listitem"><div class="k">Nasdaq Comp</div><div class="v">24,936.33</div><div class="d down">-0.61%</div></div>
+    <div class="tick" role="listitem"><div class="k">Dow</div><div class="v">50,455.94</div><div class="d down">-0.05%</div></div>
+    <div class="tick" role="listitem"><div class="k">10-yr yield</div><div class="v">5.06%</div><div class="d up">+3 bp</div></div>
+    <div class="tick" role="listitem"><div class="k">WTI</div><div class="v">$78.76</div><div class="d down">-1.41%</div></div>
+    <div class="tick" role="listitem"><div class="k">Brent</div><div class="v">$86.92</div><div class="d down">-3.58%</div></div>
   </div>
-  <div class="ticker-note">Index levels are Thursday&#39;s close; yield and oil are the latest quotes. Futures as of Thu 12:14 PM CT: S&amp;P 500 +0.7%, Nasdaq 100 +0.5%, Dow +0.8%. Data: Yahoo Finance.</div>
+  <div class="ticker-note">Index levels are Tuesday&#39;s close; yield and oil are the latest quotes. Futures as of Tue 3:06 PM CT: S&amp;P 500 -0.3%, Nasdaq 100 -0.6%, Dow -0.0%. Data: Yahoo Finance.</div>
 
   <nav class="jump" aria-label="Sections">
     <ul>
@@ -222,55 +202,52 @@ article.item, .mbrief li, .status { overflow-wrap: anywhere; }
       <div class="hits lead">
         <h3>Iran</h3>
         <ul>
-          <li><a href="#iran-trump">Trump says the US controls Iran's oil and Hormuz, warns Tehran it won't be "around very long" if it misbehaves.</a></li>
-          <li><a href="#iran-mines">Iranian outlets claim up to 14 tankers have hit mines near Hormuz in 72 hours.</a></li>
-          <li><a href="#iran-iraq">Five killed in an Iraq militia strike the US denies; Baghdad tallies $700 million in tanker losses.</a></li>
+          <li><a href="#iran-hormuz">Trump claims US "total control" of Hormuz as tankers keep getting hit; Qatari LNG carriers targeted.</a></li>
+          <li><a href="#iran-talks">Trump says war would end "immediately" with bipartisan unity; Axios says he is weighing combat ops in weeks.</a></li>
         </ul>
       </div>
       <div class="hits">
         <h3>News</h3>
         <ul>
-          <li><a href="#news-cuba">Trump says he's weighing Cuba action as the WSJ reports options that include targeting regime leaders.</a></li>
-          <li><a href="#news-ukraine">Christmas truce mostly holds in Ukraine; Finland says a downed object was a Russian cruise missile.</a></li>
+          <li><a href="#news-cuba">US strikes on Cuba draw UN Security Council meeting and Democratic war powers push.</a></li>
         </ul>
       </div>
       <div class="hits">
         <h3>Markets</h3>
         <ul>
-          <li><a href="#mkt-stocks">S&amp;P 500 logs its highest close since Nov. 13 before the holiday; US markets are closed today.</a></li>
-          <li><a href="#mkt-chips">Trump says he won't veto the chip export bill; Beijing threatens countermeasures.</a></li>
+          <li><a href="#mkt-close">Stocks slip as 10-year yield tops 5%; Brent falls to about $87.</a></li>
         </ul>
       </div>
       <div class="hits">
         <h3>Tech</h3>
         <ul>
-          <li><a href="#ai-cyber">AI-driven hacks spread: South Korea's customs system breached, 860,000 travelers' data exposed.</a></li>
-          <li><a href="#ai-metr">Anthropic finishes a 14-day pause on using its newest model to build its successors.</a></li>
+          <li><a href="#ai-claude-tracking">Anthropic apologizes and deletes data from hidden Claude Desktop device check.</a></li>
+          <li><a href="#ai-google-breach">Google says attacker stole Gemini 4 code copies from a test environment.</a></li>
         </ul>
       </div>
       <div class="hits">
         <h3>Sports</h3>
         <ul>
-          <li><a href="#nba">Christmas NBA slate starts at 11 AM CT; Knicks lock up Towns for $220 million as DeRozan's Denver exit looms.</a></li>
-          <li><a href="#nfl">Bears host the Packers at noon CT with Loveland and Thieneman back.</a></li>
+          <li><a href="#nba-davis">Warriors reportedly land Anthony Davis for Draymond Green in a blockbuster.</a></li>
+          <li><a href="#nfl-week17">Lions beat Giants; Bears-Lions Sunday decides NFC North.</a></li>
         </ul>
       </div>
       <div class="hits">
         <h3>Music</h3>
         <ul>
-          <li><a href="#music-meek">Meek Mill's "AK-47" targets DJ Akademiks; Ye shares wedding footage.</a></li>
+          <li><a href="#music-charts">Mariah Carey's holiday classic hits 26th week atop Hot 100 as Christmas music sweeps the charts.</a></li>
         </ul>
       </div>
       <div class="hits">
         <h3>Chicago</h3>
         <ul>
-          <li><a href="#chi-budget">Johnson floats a Christmas Eve budget compromise as a city shutdown looms.</a></li>
+          <li><a href="#chi-budget">Aldermen offer budget compromise hours before tonight's shutdown deadline.</a></li>
         </ul>
       </div>
       <div class="hits">
         <h3>Madrid Corner</h3>
         <ul>
-          <li><a href="#madrid-strikes">Madrid orders striking teachers to file grades by Jan. 12; Metro L6 closes Saturday through Jan. 4.</a></li>
+          <li><a href="#madrid-news">Feijóo investiture debate set for Jan. 12-13; woman strangled in Tetuán hotel dies.</a></li>
         </ul>
       </div>
     </div>
@@ -279,50 +256,44 @@ article.item, .mbrief li, .status { overflow-wrap: anywhere; }
   <!-- IRAN -->
   <section class="sec" id="iran">
     <div class="sec-head"><h2>Iran Conflict &amp; Fallout</h2><span class="label">Diplomacy · Hormuz · Energy</span></div>
-    <div class="status"><b>Status</b>No ceasefire or talks are in the material. The US naval blockade continues, ships keep burning near Hormuz, and Trump says he has no immediate plan to strike but warns Iran to "behave." Israel's new government is said to be planning support for the blockade.</div>
+    <div class="status"><b>Status</b>No ceasefire and no talks. The US naval blockade holds, Hormuz tanker attacks continue, and Iran says it won't negotiate until sanctions and the blockade end. Axios reports Trump is weighing renewed combat operations in the coming weeks.</div>
     <div class="items">
-<article class="item" id="iran-trump">
-        <h3>Trump says US controls Iran's oil and Hormuz; Israel eyes a campaign to back the blockade<span class="tag new">Developing · Day 10</span></h3>
-        <p>New today: Trump said Thursday the US controls Iran's oil and the Strait of Hormuz and is on course for a "tremendous victory," but won't declare one until the campaign is done. He added that if Iran doesn't behave, it "won't be around very long"<span class="tag lean">Opposition-leaning</span>. He also said the war cost "peanuts" next to Venezuela revenue.</p>
-        <p>Israeli Prime Minister Gadi Eisenkot told his security cabinet Israel is preparing a military campaign to support the blockade, Channel 12 reported<span class="tag lean">Opposition-leaning</span>. Ynet reported he and Trump agreed on red lines for action: nuclear progress, faster missile production and a third item the post cuts off<span class="tag lean">Opposition-leaning</span>. An adviser to Iran's supreme leader said Tehran won't be fooled by their public statements<span class="tag lean">Opposition-leaning</span>. The IRGC's Christmas message to Americans warned new strikes would paralyze Middle East oil and gas output for two to three years<span class="tag lean">State media</span>.</p>
-        <p class="why"><strong>Why it matters:</strong> The US is signaling it won't strike now but isn't backing off, and Israel may join the blockade.</p>
-        <div class="src">Sources: <a href="https://x.com/IranIntl_En/status/2136251438367904143">Iran International English (X)</a><a href="https://x.com/IranIntl_En/status/2136243389071044628">Iran International English (X) 2</a><a href="https://x.com/spectatorindex/status/2136250558243844465">The Spectator Index (X)</a><a href="https://x.com/FirstSquawk/status/2136241126835405122">First Squawk (X)</a><a href="https://x.com/IranIntl_En/status/2136241437922730262">Iran International English (X) 3</a><a href="https://x.com/IranIntl_En/status/2136217224268403166">Iran International English (X) 4</a><a href="https://x.com/IranIntl_En/status/2136142650357022756">Iran International English (X) 5</a><a href="https://x.com/IranIntl_En/status/2136356016438551039">Iran International English (X) 6</a><a href="https://x.com/IranIntl_En/status/2136238681451323810">Iran International English (X) 7</a><a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPVlBYSHR6b1V2NDk1ZTNKVlRmZjdfb3NHd3R3UlhkMEpmTGhtYU9LbV9aaUhuUTVrU3JjdUNobzhBOHZtR2kzUjYwX2dvNGxCd1NlN0dZZF9OM01hSldndjlyVnQtcHNNRHJLTjB4b3BFSGx2aVBPcjRVS0o0aUxBRDV4bDQwU2JzR0l3VWgzdzJlelRjSFNHUWdvSnpRRElVOXBrZm5rVnVkMmRheElMeFZsTHVkcE81NmJ3ZXpxN1hmXzhYSlVENEJzY1kwU0E?oc=5">i24NEWS</a></div>
+<article class="item" id="iran-hormuz">
+        <h3>Tankers hit again in Hormuz as Trump claims "total control"<span class="tag new">Developing · Day 11</span></h3>
+        <p>New today: More ships were struck. UKMTO reported a tanker attacked off Iraq and another in Hormuz, and a projectile exploded near a tanker 42 nautical miles south of Al Faw with no damage reported. Reuters reports a drone attack killed an Indian seafarer. A Qatari LNG carrier was hit by unidentified objects, and gCaptain says Qatar's LNG fleet is under mounting attack. Earlier, two tankers were struck near Oman.</p>
+        <p>CENTCOM said it destroyed an IRGC sea drone suspected of laying mines. Trump says the US has "total control" of Hormuz, while CNBC counts dozens of vessels attacked since Dec. 14. Brent is holding around $90 on the attacks, per OilPrice.com.</p>
+        <p class="why"><strong>Why it matters:</strong> Attacks on Qatari LNG and tankers keep energy supply and insurance costs elevated heading into 2027.</p>
+        <div class="src">Sources: <a href="https://x.com/CENTCOM/status/2137692876062515306">U.S. Central Command (X)</a><a href="https://x.com/IranIntl_En/status/2137880493597028493">Iran International English (X)</a><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPOElRUjVVUnhMYUE4MG43dXpBRnNsYkwxelJ2dkVlZXlnM1B6Rk9zOG5SWUhRaG1QVUhsd2hnOEZJYjlxNEEtWXNpWktKRmtZVEc4eXJtSmhoX3V5Y2x6cXA0LXlPU3RQQko3Y05YV2NyNnk1M1ExSUp6NGU0RXZIOHdhTV9VM25ELS05TUc3TTBrV2xiQkhFYzVGUEV4elJlTVN2ZzVuRQ?oc=5">Reuters</a><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNOTJDYmFNWUNmS1o4dWhxNWd2cWR5S1pwb0lmZGdjdzZmVGdUMXg5QXJlbU9tUXBDdTFGRGY3TDM2NEk3NTZtOVk2SmpGeTlXUkZoYm1nNFlFWE1pZlhtTEZQVzQ5TmQzUm01UHlIQVNDSWp2VDVFWDhPUkNtdkY2VDJiaHJTY2FDOEpLZWZmMExNSU5uLXZFYlhPaUpLRy1HVjkxcXE1TXM3UkE?oc=5">Reuters 2</a><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOUktESUNza2wwZjBfT292OWNEQkp6N2ZJSDBjT3hwNW5xcmFZMHFTTEw5WVVubmt5TkxYNHZ1ZFhPTjQ1azlhTUdkQnMxWFl6d3B1QWVfdkJYb3dPa1J4cUxzdXFmdjZWdWktUVdiOTlpbmRTTEFqVGdoT2g3d3JWMkhRUURrd1RqQ0pJZWhiSTEtVVNVM0lSa0RuRHVXT3J2ME1xU2tiQVpTUktIdXZV0gG0AUFVX3lxTFAxYWstRWkyejAyaHdYaGNna2pKTHR4bjRtUEhSdFpTTEhFMkJJZ21tbWs1QVkteFZRTmRZX0tNaC1oVDJ5MlRwZ1RpNGtpcEQ5b0NJVTRzekwzWDVYcUNFMGtITHR0Y2lOaVZyNVUxaU0xR0FKU045TUJ3cVBMN1RuN1NhTUkwMlotdHJrZUZsQmlqRThRVXhzZnFlYmV2SUtQMFZja29McHR4dWdVYUNja1dCcg?oc=5">Crude Oil Prices Today | OilPrice.com</a><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxQVjVTdzZqM2J0c3pDVmFDRzhsekdaOFZxQkFVelFFaHpSd21NdWpqNHZuTlltQzRZOUlMdVVGRmpfUTFFcXdscDJJTTYtTVA0TkYwejAzX2J1bFVBRkFaUERTWjFFRDdpSFJBUFU3QUpnUWEzdllMemFzSlVMWUgwLTA5c24xUldiczJWeUZaeXZnTTVubGlZc2lJXzZ2OXRWYjFyaVppQUV5OTNHaGp1LdIBtgFBVV95cUxOQ0R2bFFzZG93RzQxMmZmLWFFb2tzR05ELVhoend5TEtUazdHRDY2SWxsQ0ExUndSdTBtd1N1d0FsS2UtZEZOMVFaVGt1dngxSTJKeDJDaUR5Rlo5bWRfREtJMlVNSFhSeUIyeDExWHlLdTIya242RWtBay02a3FCRk9JVkNYS1l5dzZ0bXJScHV3VFdDVTFvVWZKcFEwdHJLdWhVZVZuX2JVNlJxVGRfcEFqTWlXQQ?oc=5">Al Jazeera</a><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNcXFJRDFaZU0xaDhWUVluUXNkWmZkUTEwOVlwSy1iNzE2c05zWGNFa2xyYUNUcGVTWmFWcDI0dVhKdFdDQUJTc0VCZ3ZrY3RfMU44TWlCMG9JRTVBTGptRVZEbVlleGNndWJfZ2xSMVFKX3JjZVRCVDhSbmpaZVVJV2FkVWpyWXJYRGoxMFpWbF9KNFR5WFZ1RElWTGtURzVCLWc?oc=5">gCaptain</a><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBiRHg3ck1ibkg1UDRRTzc2bmZDc2Q4ZU9XUXRfVkNhSUZXUEgzemZLcnkwVk9fNUhxNFFaYUttU2FBbFFuc19xMm1aam1uR2lseWxkNnRmcmZwcU94RjBDY2tWUjVQN1FyZXfSAW9BVV95cUxOcWpMSTI5cmZKUWVpQ3p5a0h5M0dUZ3ZaVnRPMnBtaERlSE5GRmNyaUZtMWZfWXRFNkRWOW02aEI3dDYxRnNEelk0ckR2N0Y3eEJsQi1aMkJMclNhc0NHaGVHSjZibnJDbnRPeEUwM2s?oc=5">CNBC</a><a href="https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html">CNBC Top News</a><a href="https://oilprice.com/Energy/Crude-Oil/Hormuz-Tensions-Keep-Brent-Above-90-Into-Year-End.html">OilPrice.com</a></div>
       </article>
-<article class="item" id="iran-mines">
-        <h3>Iran says more tankers hit mines near Hormuz; Indian crew missing off Oman<span class="tag new">Developing · Day 12</span></h3>
-        <p>New today: Iranian outlets say two more tankers exploded after hitting mines in the strait<span class="tag lean">State media</span>. Shafaq News put the count at 14 tankers in 72 hours, and China Daily HK carried Iran's claim that seven "violating" tankers caught fire<span class="tag lean">State media</span>. These counts come from Iranian outlets and haven't been independently confirmed.</p>
-        <p>India said three seafarers were hurt and two are missing after a projectile hit the tanker MT AL TARF off Oman. Foreign Minister Araghchi said reopening Hormuz depends on the US ending its "aggression"<span class="tag lean">State media</span>.</p>
-        <p class="why"><strong>Why it matters:</strong> Ongoing attacks keep shipping risk high even as oil prices ease.</p>
-        <div class="src">Sources: <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxNeGtCdElZVWRaNGk4YTkxbVNQSGZKOHlmUElEcEM0RDVnQ2dfcmhmZTh2N21TR19vOWF1RXg1am9IX3lsaVVrT1ZRdkRITG8xd01raFpvSm9RQ0RibXlaT3NlTW5saWM5cmdESnpOR2tzOWNaTlBpTnItRUU1eGJTdUtiUjdIQnJNSGVwd290WFVTeWd4UUJBOU4zdE5GU2vSAaQBQVVfeXFMTkdRQUwtQjl0eXY2MkI1YkFmVlI4bnJVLUlBR0xXWWprMDY3dHdZbXMzUi1jZnhQYmg5c2NUMzJFZnh6YWNfSHAzc3dFRFlOS3NfV0JoX1B5MG1kOEdDTXBMYkVEMlZSSXo3V1BabnlJeVJ4R3NBRV82VVJCeWJNRE5FWjhlcmEzXzhUSDZZRExPYkx2S1hPX2psN3g2LUxZaS1oUjM?oc=5">Tasnim</a><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxPcTVjUW1aLWM5bFpSdlZNYlBlWk5NSHFVejZzLVhaRUdta0xzRll5c0FOR3JEWUQ5S1lmQzRFVW1Jekc5aHpyRXBCUTlXSjdXREJZeGVjTXIwRy1CTjZNMzJ4d1VHTWl5c2x5Uk5SSl9INV9JYmE0UUNQSWRpek5CYzVsVlJmVmpTc3ZJSmlta0lQQ0RDc1BnR011RG1seE90QmfSAacBQVVfeXFMUEloaWdCeFhyM3hsemstTm54TVVHb2RhWExzd09ReE5pRUdmaHMwd1N0aFFLM0dnY2d4NmdPcC15YmIycXcwc1JtaXZUTFc3NzhSUDVidnpXNFNaNGFFZjZxRDR0SldIemttcE41d0JwSGZHbTdJTEZoTFhUUG4zYTlYNkpkeVVfeWJJMVBTNGVnWTFLd2NCY2JUTGVneDJTXzFxNUNpdjQ?oc=5">Tasnim 2</a><a href="https://x.com/AJEnglish/status/2136378429973164390">Al Jazeera English (X)</a><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxNZ3lzZHlUdzZDUjBHMG81cjMydjM3R2tMYkdKVE9sdGFTakVZMW1kUFNIaHVIZk9WQi0xQnBvOGF4NmhudE55bTdud1NRdEVYOGdsbmx1d3RoUTZGT2pVaWthb2poZVJxQ3R0WFpBRlFKdDZjR3Zma0c4TzByc3ljTkhidzlKYVNfNDNJ?oc=5">شفق نيوز</a><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE80SFZsTnNobnY0R1hRQ0hmaUJZTGZEMkJvam5ZbFoxVnVUQ0pGc0hKWjdHU3hRQzRDNnpWOUtCS0k1aGNhMlBOTzVkR2RmME1NLVh5UktkYlQ?oc=5">chinadailyhk</a><a href="https://x.com/IranIntl_En/status/2136098329700266487">Iran International English (X)</a><a href="https://x.com/AJEnglish/status/2136354304319721594">Al Jazeera English (X) 2</a></div>
+<article class="item" id="iran-talks">
+        <h3>Trump says war ends "immediately" with bipartisan unity; Iran sets conditions<span class="tag new">Developing · Day 11</span></h3>
+        <p>New today: Trump blamed Democrats for the stalemate, saying "we are on the one yard line" and that unity would end the war at once. Axios reports he is weighing a return to major combat operations in the next few weeks, and Vance is meeting Israeli national security adviser Nitzan Alon in Cincinnati on strategy.</p>
+        <p>Iran, per Reuters, says there will be no talks unless sanctions are lifted and the naval blockade ends. Vance and Bessent sent a written proposal for direct talks and Iran hasn't answered. Former Israeli PM Netanyahu called for the regime's overthrow<span class="tag lean">Opposition-leaning</span>. Tasnim claimed a reformist leader met Witkoff in Turkey<span class="tag lean">State media</span>.</p>
+        <p class="why"><strong>Why it matters:</strong> The gap between Trump's "one yard line" and Tehran's preconditions points to either a stall or renewed strikes.</p>
+        <div class="src">Sources: <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxNYzBJaGJtemFjakZCd3ZEX3MzdFd1a2J3YTB5bXBWQXYtVjZWMVphMW5fR1pzV2NjSjJuazZ3YkR0Umt1VVgyWkZjdVI0SXgtZHFQUFlSVkpaWnF1UXEwOVg5NWlKM2VtLThGXzRoVVNvRnoyVHYtUnltanpnc1laSV9RVlA5a3lEYVZ1Nm1aSFViM1J3emNYUDZn0gGfAUFVX3lxTE1JZXlBdUJwSER4RDZaWG40SHBIUEl4TkRhN0VBelMyV1dZc3ZsdTZBbUhoNmtDUjltVy15SVVVeFF5Z3B3MzJySU82bHBqaGJEWkVUTXZnbGdRUEdyUDlIcUp4OEVVRzVIR0lROXZQZzl6RjVyOG1rUW1tS29jcE9rMjNVdWNxbjdpSFU3S19QcTcyZlRGd3NxcTZwWmhFbw?oc=5">The Hill</a><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPTG9fVm1XZjB4VGsxN1FTUXgyYmFFbTJtU0RfeGU3ckZtcmJua0dmV2E4RVgtOGp3V205NXY1QzJ1WEt6bTl0VVJEWF9KM3k0bkFzNkkyWnZMUWs5ZXM3S0MwaUZVSGtobURRcVYyNlNBLWxEZG5uSGwwUUVhR0FpcUlLb0hoTkx0bUVVVFliZUJ4eHYzOHpkV2NwWDRzNlpPbFNyTndnYUI2NkJ4?oc=5">Anadolu Ajansı</a><a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5">Reuters</a><a href="https://x.com/FirstSquawk/status/2137918987283714177">First Squawk (X)</a><a href="https://x.com/FirstSquawk/status/2137941156638179552">First Squawk (X) 2</a><a href="https://x.com/IranIntl_En/status/2137604700883067149">Iran International English (X)</a><a href="https://x.com/IranIntl_En/status/2137597026690884086">Iran International English (X) 2</a> · Axios AM / PM / Finish Line (newsletter)</div>
       </article>
 <article class="item" id="iran-iraq">
-        <h3>Iraq-Iran rift widens: militia strike kills five, Baghdad tallies $700 million in tanker losses<span class="tag new">Developing · Day 2</span></h3>
-        <p>New today: an attack on two Kataib Hezbollah vehicles in Jurf al-Sakhar killed at least five, Reuters sources said. An IRGC-linked outlet blamed the US, but a US official denied it<span class="tag lean">Opposition-leaning</span>. Iraq's government put losses from recent tanker attacks at $700 million and will send a delegation to Tehran within two days.</p>
-        <p>US researchers said Iran or allied militias likely hit at least seven vessels in Iraqi waters to pressure Baghdad over its curbs on Iran's influence<span class="tag lean">Opposition-leaning</span>. Muqtada al-Sadr called Iran's attacks on Iraq "shameful," and Prime Minister Ali al-Zaidi said security forces will deploy nationwide to bring armed groups under state control.</p>
-        <p class="why"><strong>Why it matters:</strong> Iran's pressure on a neighbor is straining ties with Baghdad, a key oil exporter.</p>
-        <div class="src">Sources: <a href="https://x.com/IranIntl_En/status/2136177765455978515">Iran International English (X)</a><a href="https://x.com/IranIntl_En/status/2136194810729869446">Iran International English (X) 2</a><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOcDdCdGVPUkI3ejV6QTI2NWVxU0s0cXBnZEx0QklJdjU0ZzE5NmxvY29MNFdSRGpiZHIzLXJrYnlVRl9Mb3BRNkxfeUdHMEc0R2tRY0lxQ2dOUlJwZWRLSEdkODV2WFFFa3lrS3dmcFI0bGQ1YUdLVFVVMzJTZDA4ZVBneGh5ZzdiU25DeThMalBydWVnTWhtTEpuWm5Rd1VvS0hOeQ?oc=5">Reuters</a><a href="https://x.com/IranIntl_En/status/2136187100164714786">Iran International English (X) 3</a><a href="https://x.com/IranIntl_En/status/2136365406826680534">Iran International English (X) 4</a><a href="https://x.com/IranIntl_En/status/2136159474192715959">Iran International English (X) 5</a><a href="https://x.com/AJEnglish/status/2136353428641321315">Al Jazeera English (X)</a><a href="https://x.com/IranIntl_En/status/2136180916833693990">Iran International English (X) 6</a></div>
+        <h3>Iran boosts arms and cash to Kataib Hezbollah as Baghdad moves to disarm militias<span class="tag new">Developing · Day 3</span></h3>
+        <p>New today: Reuters reports Iran has stepped up arms and cash to Kataib Hezbollah to counter Iraq's pro-US prime minister's push to disband it. Iraq ordered two armed groups to sever ties with the militia, and Iran's foreign minister called the rift "misunderstandings."</p>
+        <p>Iraq is also testing Hormuz workarounds, with a second oil cargo trucked through Syria. Al Arabiya reported Iran may replace the group's leader<span class="tag lean">Opposition-leaning</span>.</p>
+        <div class="src">Sources: <a href="https://www.al-monitor.com/originals/2026/12/exclusive-iran-boosts-arms-and-cash-iraqi-militia-ally-facing-government-pressure">Al-Monitor</a><a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxOUnNtbmRHalZ5RlpoUmNjNlp0VHBBTWVwelJmT2hQcklNTjBvSlhkMF9qdnhKQkRjTkhEVGVhZ2RCY0Y3SkN0VXNfUDNkU1habjZuZ2U3X1dWMngzTHoyVm9ZMzFENjlYdDVfMnlOMWNEQWxUR0xobVZRaXc1d0QzTXpvQUowUjNyMkN5RFpQLUZ1VlNONVFOTTRqVi1oUEhKdWNNd0l0SWZQMDBLeTRQdDhQUnktclBHWFU4dXlR?oc=5">Reuters</a><a href="https://www.al-monitor.com/originals/2026/12/iraq-orders-2-armed-groups-sever-ties-iran-backed-militia-what-know">Al-Monitor 2</a><a href="https://www.al-monitor.com/originals/2026/12/tehran-sees-misunderstandings-baghdad-iraq-moves-disarm-iran-allied-groups">Al-Monitor 3</a><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQSUNBT0tSSEw4dzljaldSdUFRNjJmV2FNWlZ6MXFwbEY3TmxFeC13WDJvQVpaWWxLRkM5emN1ME9TSk1iME9UaW9GRWJJd3ZPWTAtTlZRTmNNdElGSXpIZVBWR1kxbUhiTGlQeS1vMXhkNTRNb2lDTXc3R01COWpMT0ZKbUhnTE9TbXROSndnQzhTdktxUW5DTzR4Rlo2Y1lkb2lIVk1tZjljU2lsNGxtOVR2dkNSdw?oc=5">Bloomberg.com</a><a href="https://x.com/IranIntl_En/status/2137665247372804352">Iran International English (X)</a></div>
+      </article>
+<article class="item" id="iran-cuba">
+        <h3>Iran and Hezbollah condemn US strikes on Cuba; White House ties Cuba to Iran<span class="tag new">New</span></h3>
+        <p>Iran and Hezbollah condemned the strikes, and Tehran says they aim to hide US "strategic failures." The White House fact sheet says Iran used Cuba as a platform for hostile activity. Waltz tied the strikes partly to protecting US LNG exports. The wider Cuba story is in News.</p>
+        <div class="src">Sources: <a href="https://x.com/AlMonitor/status/2137628643031736605">AL-MONITOR (X)</a><a href="https://x.com/IranIntl_En/status/2137708841332793365">Iran International English (X)</a><a href="https://x.com/IranIntl_En/status/2137765919514677259">Iran International English (X) 2</a><a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPNXNONkM3VHpJV2tVandBVEVHOWdtZW9HOFI4aTg2czIzYUxwajdKV0k0TjJUdDhJaGc4elg0clFtNFM0MXM3OWZ4YlJ0eHBGMHN0WkEyN3NKWXY5aXJpVnFpTUxWcWdVUXNTOXNZc2c5b0NFZmtGUkJDYUpNQ1lob2RRZjR6dnVLZ3pZLUFnUXlIZmUxSWxVZG5JQm9DRkdUd1JkU0ZRaUNZd3NJaXdwV3V0Tjc5LUU5MzNhTms2aw?oc=5">Anadolu Ajansı</a></div>
       </article>
 <article class="item" id="iran-fallout">
-        <h3>Fallout: European gas hits a four-month low; US LNG deals pile up<span class="tag new">Developing · Day 10</span></h3>
-        <p>New today: European gas fell to its lowest since August and is headed for a sixth straight weekly drop, helped by record LNG arrivals and Trump's softer tone. Prices are still about double 2025 levels. Germany's storage is under half full.</p>
-        <p>The FT says the US plans $45 billion of LNG sales to Europe over 13 years, though other reports say US exporters find few takers for new supply. Qatar is buying US gas, per the NYT. Woodside shipped first LNG from its $12.5 billion project. Kyrgyzstan is curbing economic activity and power use over a fuel "crisis," and Brent is set for about a 40% annual gain.</p>
-        <p class="why"><strong>Why it matters:</strong> Europe's winter gas position looks easier, but Asia and fuel-short countries are still under strain.</p>
-        <div class="src">Sources: <a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMTQteVg5OHZLcmx2aVJaY3Yzd3gxMi0xU05mSDBFbnhoRng1UnlvZFluNlhtUFNkZTdyVE1mUkZHQ0hRR0hsMmtBSDBUdmxXZ3JESkZtNkt3aDNWdFRDRThQazJncUNvR21FWG4tdjdRVm9SVy1kRlJldTNhM1U3MjBwa2hSYm1tQ0VQVzQxWnhNODhEZ0JDdGFqcm5Sbnd4N2dlalV4T1JEY0ZRNXJJcXRZdDFWVXdTZ2VXd1lpVkJrTV9ybkhhQ0NhRHA4R0h6c3c?oc=5">The Brussels Times</a><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxONTRXb0p0bVRXd0tmelVNQ3NQTHNfbEZMeWtZNUUwcVU2U1pwN3MxaDU2X1VBQ3pBeG9VUVd6b25wWEh3U2NnY0ZYQmxOd1BtYlZLamZ2cFNEbkJqaWtUcHAtZzlxdHRYS0owZm8zT1JRekNZMG5YUS03cHBxbjd2YUVZX3JlYkpXQnhJQVFCY2JvY1Q5d3lkUW42R0pQQnhaLXFrLXVxdjFXb0RpRUkwZlBNRQ?oc=5">Bloomberg.com</a><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQRW9TQW01SUlXUUM3VnE1aUZJeXF6OUhzX0RhTGdvVFR4eEd1eHZLVHVsdHpaeUhvS1p4UEp1VmJ3RVg3eDdZXzdhVDRsbFB3SHBlZjBHZkJ0eEZvOGgzbUx4TWlPRXh1NlJVRGxZWjNSeWZTX0JUZ0dfd2lnNU1FUU5LV3VJYVpfMVVvRUVTdU5zWHhwSEZOVDd6M2wxR1p1dVZhSQ?oc=5">IntelliNews</a><a href="https://news.google.com/rss/articles/CBMi-AFBVV95cUxPWEMxWUVaYXp1ck93V1hUcC1GWklfR3RfaElnYnpnUVlKNzlVeTFXQ01TYUxzTzZ0R3ZqaDdmLS1lZXI3X0tGNTNfRlc1cHA1cDdNdlpDbW9pYlU4NHNHMUl5NUgwRUkwSzlPNWlRR2ptTXJfOENkTFdxTEhvOUZtUll0R0tvYlRrZi1Jem96dHV5NWFnMjFaVGhyOU5VOWtWX2cteEpQcnhBanp6LUFCaFlJWHlzaWtEYmkzcndCR0IyMG45dWt0eEx4WUpTSnNHOWMwbngyTDZsbHNfRUxEVXROM2pvRlMxenQtSzhZWkM2U0ptd2Q5S9IB_gFBVV95cUxOZVEwb25uZkJZOVJqajJ5OFBoNDVpUl9SME4zVmtrN1NOVnJsRXNHdldvNmtRVVpsWTF4a2phZWxURWpldU1YZUJLZXRFazNBeVJyR2xYUG5jTjc2WWJfejJHaWloangxUFlFZFVkcUYyZ2VEZGRmQXUxVGV3OVgwUTZDUTQ4MEVZRTg5TU5RZkFtZnFvVnFRNWV1X2kzWURkQi1GZFNpa2I0MUZwMG1XV2tIV3dYM21nSUJmdmJhNGNmeW0wb2hBQUJkQjM0bGczRTMxX3VDaU9Vc1VucllPdFJXX2VNbFZQbkFkeTEtVGg4MkkteVA3OXhoMFVoQQ?oc=5">The Times of India</a><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxNZDFObHpGTUt3ZmhNQ0RILUlfNWhnQ1duSzBWekNYVnBmVVZkajdUbHl6c29IS1gyeUFOZE92b1J4TlhKclBlZ0x6a3l4bWJKVHpESVB3N2lCT3lueS1pMG5mWXdSMkRQcUR0OGVWdS1nYTVVQXpFTUVDUXZHakdSZS1MRTVneTEyeThuMF9kR2h4c212TnViTzBTWENnS2lDcHBNOWE3b0dzSGtfU2NYWlhIQVoxeUNOdEE?oc=5">Reuters</a><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxOMGMwYXEwdUtWUnJUZWdhd2hjczNlMjc2aXJqOWU4RER4dTJGR2FPZFZSLXpKdi1sRVVOWUU5aklib1ZWV0EyX2J5TXVuTy1wdy1MN2dJTmpJUGZjeEZNSlhNdllQQ1o4bmx3N2ptdmZkNVhHWXZNLXBxNk1YdW1pc0JDVnFqaHVnZHR6UnZPTzAzdw?oc=5">EnergyNow.com</a><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTFBCR0pnaFZDRXdLRHdMTHV4eXd4M1JJUnE2SnVaVnBWcmU3dVJjSUtZNzl1VHVhRS1jTlNuTDlVbTFPOHdybm0zT1BiRjZNZU5KWDg4UHVEemx4ajFzdWNhNm1qczlJUXA0Snh2X2dOWGpJb3FzOThPd2Vn?oc=5">The New York Times</a><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxQYXpNcUp4UzZieFFXV1VCa3dmakd0WjBpc1BOY0x4SGUzQWNGcWJHS2Fjc3Y3TGtaMld3YlpZcC1oOGRBQVAzNllKR0QzczZzR2o5M1J5SktpT3pERWdjTVFGQ1k4V2E1S2tsMDhtaXlfQlJ0TEVQaXZ4M3NnNnBCY2tBSnlDc3FUUFZfaS14NWpBQXRyNFZpOXJLbGtXV0RFZFNhUTE1VQ?oc=5">Rigzone</a><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxPaUVMUVZ1WTZTbEt2c2k4QlFiRFhfNG9yVENPdkJ5V09JNk9xNmNBM1ktN254a0ZrdV9iWDJ2TUtHQjFPS3ZWRDNyRmNDLW9iTHpXUVYzNks0cm5NNjlZTDZNY2VUMzRRemYyWmw3cmNsN2c0UEc5a2tLSGpuYjRyVVRiWWNLNmZJS3J3YXZHN3dHVXRRWkNVYVlzNU5zVV9YaWtic1JzWWZXQWNXSEpDXzVUVm4zUQ?oc=5">Reuters 2</a><a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxNRGNNWTJFb0VDQUZrQTJmYjJoQ0RGMUJSbU5ZQzliQXowcnpnMlRlWVk5dXhNaVEzaUluWkw2OExTSFdsVm91Tm0zZmx5dy1Valpxb1JzLWNQWVVQNk42M3JQTW41cjdveUg1ajJNb3hTRmxqc1YxRG1sU2ZJYnFxQnJEdTVJdU53UlhDbnNmZ1hNbTJDRXY1ZnM3U3daOWkyYUFoUTNOazhycDhhX2V5ZmRna1oySTUtc09XMVlDWDE1cF9oNlVKbnBpaw?oc=5">Reuters 3</a></div>
-      </article>
-<article class="item" id="iran-repression">
-        <h3>Iran widens its crackdown at home as pro-Shah graffiti spreads<span class="tag new">New</span></h3>
-        <p>The WSJ reports Tehran has stepped up executions, torture, forced confessions and threats against protesters' families. The State Department said the beating of activist Mehdi Mahmoudian shows the regime fears the truth<span class="tag lean">Opposition-leaning</span>. Iran International reports pro-Shah slogans in several cities and people painting over Khamenei portraits<span class="tag lean">Opposition-leaning</span>.</p>
-        <p>Parliament speaker Ghalibaf said Supreme Leader Mojtaba Khamenei directs war and negotiating decisions, and warned officials against undermining him<span class="tag lean">Opposition-leaning</span>.</p>
-        <p class="why"><strong>Why it matters:</strong> Internal pressure and a murky power structure shape how Iran handles the war.</p>
-        <div class="src">Sources: <a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxOYXJXUlRIRWI0M3lzSHZSMDg5Z0F5ZGFndWlFbG42VHJNb1BTeUhiQ2NIbXRBSzhhcmx6VlE0RzdSN1REcEZhT054SGlhZWYyZThEZmZEQUh0RDVmQ1BRanVkQ2hlMXdNdU45WHh2UTEwYTNuQVFCNlNUeWI5N0hONUdKdS0?oc=5">WSJ</a><a href="https://x.com/IranIntl_En/status/2136316587833753967">Iran International English (X)</a><a href="https://x.com/IranIntl_En/status/2136331197475103113">Iran International English (X) 2</a><a href="https://x.com/IranIntl_En/status/2136064152141484455">Iran International English (X) 3</a><a href="https://x.com/IranIntl_En/status/2136406767483392341">Iran International English (X) 4</a><a href="https://x.com/IranIntl_En/status/2136076965136216192">Iran International English (X) 5</a><a href="https://x.com/IranIntl_En/status/2136383252935889356">Iran International English (X) 6</a></div>
+        <h3>Fallout: Qatar LNG risk, tanker profits, Iran's economy buckles<span class="tag new">Developing · Day 11</span></h3>
+        <p>Tanker owners more than doubled profits in the first nine months of 2026 on soaring rates, OilPrice.com says. TankerTrackers says at least 53 tankers with Iranian cargo remain stuck behind the blockade, and Araghchi is sending Oil Ministry specialists to embassies to push exports. Energy shortages are costing Iranian industrial workers shifts<span class="tag lean">Opposition-leaning</span>. Russia is sending an LNG ship across the Arctic east as the EU import ban nears. South Korea extended its naval mission toward Hormuz.</p>
+        <div class="src">Sources: <a href="https://oilprice.com/Latest-Energy-News/World-News/Tanker-Giants-Rake-In-27-Billion-as-Hormuz-Crisis-Sends-Rates-Soaring.html">OilPrice.com</a><a href="https://x.com/IranIntl_En/status/2137725706310205831">Iran International English (X)</a><a href="https://x.com/IranIntl_En/status/2137829538939723953">Iran International English (X) 2</a><a href="https://x.com/IranIntl_En/status/2137829464964751492">Iran International English (X) 3</a><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNWEp6R2lwbGxwOXAyQVoyUlhsbWFQdGQ3UWFzY0l6bmUwMDhDX29US29uZEY2REZOOXFZUWEyMVRaNlBrZzF6aU5WeG1xT2YxZUVVbW1ScC0wU0hpUzZRLTUxVTRSSV83eW5RNG1YQ0pXcmlmNnFfUkIwQWJVODRiMTMzMHZQdzhEWlMyMmZhekdwNU90OFNHYTBndERJUU94WjNweTJTbl82NWhoYV9JRDZIZ0M?oc=5">Bloomberg.com</a><a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxOWWxBVkNDWXl3STU2UFpXUklxdUNhai1mc3loSlRGeXpNWlVxaGNlV1lDR05IR1Y2MHNJbWhpMS05Zmp5cERiNThXOTRpUTYyd296MjZqUE9nUGlOOEpHWGFzdDFzNHcwMnhPcDJqWXhTYkVzN2xmRDAwRHk0elJjWVZ3TF9HU1VJQWJ5WUx2UW00U0F1eVVaWEFJT2F1YVdNeTFtcTVWZWROZlg0ZWJnelU5Q21wQU16WmdBbHowOA?oc=5">Reuters</a></div>
       </article>
     </div>
 
     <h3 class="sub">In brief</h3>
     <ul class="mbrief">
-      <li>Macron told Pezeshkian France condemns Iran's "hostile actions against France" and wants them ended immediately<span class="tag lean">Opposition-leaning</span>. <div class="src"><a href="https://x.com/IranIntl_En/status/2136096458872893797">Iran International English (X)</a></div></li>
-      <li>Kuwait's military said air defenses were intercepting hostile drones Thursday. <div class="src"><a href="https://x.com/IranIntl_En/status/2136149154107629738">Iran International English (X)</a></div></li>
-      <li>Shin Bet warned Iran is covertly trying to incite violence at protests in Israel<span class="tag lean">Opposition-leaning</span>. <div class="src"><a href="https://x.com/IranIntl_En/status/2136118105134797161">Iran International English (X)</a></div></li>
+      <li>Iran state TV is airing photos of slain protesters as "martyrs" of a foreign coup, ahead of the Jan. 8-9 anniversary<span class="tag lean">Opposition-leaning</span>. Crown Prince Pahlavi called for strikes and civil disobedience. <div class="src"><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE8yT3FaX09WQnJDa0J2UlJfWkhHeWw5aUl0VGtBS2p0bHN5VlpRbVM0XzdFOFNidUtUMHBMQ3lKTk9udzZOMmNoVTE1ZzRWcUNNWXc?oc=5">Iran International</a><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE5KOXVoSHFWZ3NCa2s2eHE4RnBjUWtHOXRkN3Fvb1pPZ3lPblVULWxTTnFIUHRNVGdJa1JYdDNVQXhHWl9TajNkdnVhQkhKNWVsNHNNRzRKTFdwWnExNWZIX25tT3VBa2lSZ3c?oc=5">The Jerusalem Post</a></div></li>
+      <li>A Saudi airstrike on Mocha killed 28, Houthi health officials say<span class="tag lean">Opposition-leaning</span>. <div class="src"><a href="https://www.al-monitor.com/originals/2026/12/yemens-houthis-say-saudi-airstrike-kills-28-mocha">Al-Monitor</a></div></li>
     </ul>
   </section>
 
@@ -331,44 +302,39 @@ article.item, .mbrief li, .status { overflow-wrap: anywhere; }
     <div class="sec-head"><h2>National &amp; World</h2></div>
     <div class="items">
 <article class="item" id="news-cuba">
-        <h3>Trump weighs Cuba action as WSJ reports options up to targeting regime leaders<span class="tag new">Developing · Day 4</span></h3>
-        <p>New today: Trump told NBC he will "figure out" a Cuba plan within a few weeks and said Cuba can't have anything "remotely offensive." He also said Cuba's coastline is less valuable than Venezuela's oil. The WSJ reports officials drafted options from killing or capturing senior Cuban figures to destroying weapons.</p>
-        <p>A Navy expeditionary sea base was tracked off Cuba's coast. Semafor says Trump wants a foreign-policy win before the new Democratic Congress sits, that Democrats will oppose escalation, and that China urged him to stop the threats.</p>
-        <p class="why"><strong>Why it matters:</strong> A strike on Cuba would open a new front and a fight with Congress.</p>
-        <div class="src">Sources: <a href="https://x.com/sentdefender/status/2136079711453237520">OSINTdefender (X)</a><a href="https://x.com/FirstSquawk/status/2136171529050411406">First Squawk (X)</a><a href="https://x.com/FirstSquawk/status/2136179446470336574">First Squawk (X) 2</a><a href="https://x.com/FirstSquawk/status/2136228502387175672">First Squawk (X) 3</a><a href="https://x.com/sentdefender/status/2136180744863011051">OSINTdefender (X) 2</a> · Semafor Flagship (newsletter)</div>
+        <h3>US strikes on Cuba: UN meets, Democrats plan war powers votes<span class="tag new">Developing · Day 6</span></h3>
+        <p>New today: The UN Security Council is meeting on the strikes, called by China and Russia. Cuba cut diplomatic ties and the US is preparing to evacuate embassy staff. Trump said "we're not finished" and acknowledged no evidence of an imminent attack. Brazil, Canada and Mexico said they were deeply concerned, and the UK says it can't support the action. A YouGov poll found 52% disapprove, 26% approve.</p>
+        <p>Incoming Speaker Jeffries told Democrats to use "every single tool," with war powers and funding votes possible as soon as Sunday. Axios reports Trump allies see more action ahead. Experts and sources question the drone threat, and one drone resembles a hobbyist model, per CNBC.</p>
+        <p class="why"><strong>Why it matters:</strong> A first US strike on Cuba sets up a clash with the new Democratic Congress.</p>
+        <div class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQR1lVQW94M1BKaF94Uk9qdjg2el9PSW0zcWNGdW02bmR0NEJuM3QzbUFDZElicE9QUmNXc05nU0lxZXZXLXp3RnFJc09CZmNoRnRGaGctcVNpN3d6cmlGUHI2RHpFWXc1bmpuZVRldWJyN3dybXh5enVLOHJRODE3V2F4QmFIdmJVTHBzUjVQemtWdEdMdWI5YlpXTmkwWWcwSkE?oc=5">NPR</a><a href="https://x.com/spectatorindex/status/2137618327069683770">The Spectator Index (X)</a><a href="https://x.com/sentdefender/status/2137728163971018990">OSINTdefender (X)</a><a href="https://x.com/unusual_whales/status/2137631922335678663">unusual_whales (X)</a><a href="https://x.com/spectatorindex/status/2137687539595325950">The Spectator Index (X) 2</a><a href="https://x.com/spectatorindex/status/2137682633060717041">The Spectator Index (X) 3</a><a href="https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&amp;at_campaign=rss">BBC News</a><a href="https://x.com/unusual_whales/status/2137698664692977706">unusual_whales (X) 2</a><a href="https://x.com/sentdefender/status/2137692826083172729">OSINTdefender (X) 2</a> · Axios AM / PM / Finish Line, Semafor Flagship (newsletters)</div>
+      </article>
+<article class="item" id="news-ai-hearing">
+        <h3>Five AI CEOs to testify before Congress Feb. 9<span class="tag new">New</span></h3>
+        <p>The House Energy and Commerce Committee says Dario Amodei, Sam Altman, Sundar Pichai, Mark Zuckerberg and Elon Musk will testify on AI safety. It is the first major hearing under the Democratic-led House.</p>
+        <div class="src">Sources: <a href="https://www.cbsnews.com/news/ai-ceos-to-testify-before-congress-in-february/">CBS News</a><a href="https://www.techmeme.com/261229/p8#a261229p8">Techmeme</a> · Axios AM / PM / Finish Line (newsletter)</div>
       </article>
 <article class="item" id="news-ukraine">
-        <h3>Christmas truce mostly holds; Finland says downed object was a Russian cruise missile<span class="tag new">Developing · Day 3</span></h3>
-        <p>New today: the 48-hour truce appears largely to be holding, though each side accuses the other of violations. Ukraine's General Staff counted over 100 Russian attacks in six regions. Front-line soldiers call it a brief respite.</p>
-        <p>Finland's president said an object shot down in Finnish airspace was "highly likely" a Russian cruise missile carrying explosives. Trump said the US will help provide Patriot systems to Ukraine.</p>
-        <p class="why"><strong>Why it matters:</strong> The missile incident is a direct spillover into a NATO-adjacent country.</p>
-        <div class="src">Sources: <a href="https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&amp;at_campaign=rss">BBC World</a><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxOWExiMkVzX2tRZE9URlFLT0RISzlCQUdKZ2RaNF9wS1pqeE0yQkxEVl9PR01fWE9jbTljSWx3d2RET2FyWDVCaHZpTXZDeE83YXZGWHQ5eU5VMjNGS2JmOXJ6cE1BR1NGTmlSVUMzMVlQd1huMW4yLTE4Z19Lc3l4S05iZ2tVOFdPMFI5by1OcVZBVTJzSUpTZGxn?oc=5">AP News</a><a href="https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/2a1ded0ec886">Bluesky trend</a><a href="https://x.com/AP/status/2136420899397996779">The Associated Press (X)</a><a href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxOM283UGR1NFVMcXgzOFY5MTJJNDlWbnV6RkFDWngweDB0OXZfOUl1TlZzeURvTm5BUzczc2pYanJJVU5nM2ZrblJfWHBjTDFOTjZ5Ynk1dXNyVEtpVjRDTDV1b0hxWk1QY3JHbGVVU1R0QzBoaGpQeHh6M2lYS3Jfck5IdFZDVGhZQnZjNVJqSjVzR1EzN0hpSlRaaFZyaG1yU0VaaVViU0pkMlhpVFJhNktXVE9HdHlmTlNHVlJHdy1FcnNzQnFhNllJN21aeWM1Y3V0WQ?oc=5">Reuters</a><a href="https://x.com/FirstSquawk/status/2136245907477967044">First Squawk (X)</a><a href="https://x.com/Reuters/status/2136358799799627818">Reuters (X)</a></div>
+        <h3>Trump says New Year's ceasefire starts Dec. 31 as Russian strikes continue<span class="tag new">Developing · Day 4</span></h3>
+        <p>New today: Trump said a Russia-Ukraine New Year's ceasefire begins Dec. 31 and he expects both sides to honor it. Russian attacks killed three in Zaporizhzhia Tuesday. Putin called the Finland missile an unintentional incident, and Finland bought an $85 million anti-drone radar.</p>
+        <div class="src">Sources: <a href="https://x.com/FirstSquawk/status/2137917312535875900">First Squawk (X)</a><a href="https://x.com/FirstSquawk/status/2137917347507880039">First Squawk (X) 2</a><a href="https://www.aljazeera.com/video/newsfeed/2026/12/29/russian-attack-on-ukraine-kills-three-people?traffic_source=rss">Al Jazeera</a><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQS1V6NnVQWVlUeWhDOFNDMlh0bFFmcHJObWVGU2dHVE81TUlwdVg0a2NTcWxTOU1zYmN0bThiZGRyc2VTTHZVQkplUUdvVjE0R1ZFbkdQLW5FWXloTnFpeC1PWnpwZXpjM1R3akpqWFg3Q3djd0Flc2tadEE1RlFBQm9zdHhsZVZtNjBRR0JYS29DM3RJdFlUcGttczdCbzNxek9WR2t3?oc=5">The Guardian</a><a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbFJVTmJzMFhvc0N5WktfN0U2dWZSdnNQRFdVM0ItbVFka180bGs5NlZqcERmZ1hxcUFHT1cxUFRwUEZmbkJqM0lwMndWa3V3UzdHZ0JDN0ZrYjFGMUhyTXl6MlpXaTVyZ1pxaGtoeGc1MHBUUUVHZU1ILTQ4Qnh1TFJ3RjJDRE5SUVlzUFh4ekZOQmFNY3JOY2JBUmMzV01mR1VUczBEMmY2U1dWQThweEtWXzhTVlljWndYNlJzcllSNXkxV1BmSXJLTFhUa0ZaLUE?oc=5">Reuters</a></div>
       </article>
-<article class="item" id="news-pakistan">
-        <h3>Funeral bombing in northwest Pakistan now at 22 dead<span class="tag new">Developing · Day 2</span></h3>
-        <p>New today: Al Jazeera puts the toll from the suicide bombing at a funeral at 22, up from at least 19 on Thursday. An analyst said rising militant violence is stoking tensions between Pakistan and Afghanistan.</p>
-        <div class="src">Sources: <a href="https://x.com/AJEnglish/status/2136377598762696965">Al Jazeera English (X)</a><a href="https://www.al-monitor.com/originals/2026/12/bombing-funeral-northwest-pakistan-kills-least-19-police-say">Al-Monitor</a><a href="https://www.bbc.co.uk/news/articles/c3j44v14x8wzo?at_medium=RSS&amp;at_campaign=rss">BBC World</a></div>
+<article class="item" id="news-mozambique">
+        <h3>Gunmen kill at least 34 in Mozambique church attack<span class="tag new">New</span></h3>
+        <p>A Catholic charity says 50 men were kidnapped from a church on Dec. 20 and 34 were beheaded. Sixteen remain unaccounted for.</p>
+        <div class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNX1dKNEJtSjAzNDQ5SDAyUkotZEMwdWlYeV9DdGdnRlJYTUFQYi1hMTlyV280dVQ5Qm5rNFBSY1F4RmZYTkx3dUtlUVVKTkdyaFdwbmFvdkxlT0MwcjB0VDVkZWhqSDFuRHdHZWJDR1gxRjYxSVEzQlZxSF8tMDctNFhnN3FraWxWcVA4b2hKOUUxcEJyTHBZYVh5SDFMb09IN1NoaEREYVVPbTg0eWpoNUl5cFZ3NGhybEhVQjBCeWs?oc=5">Reuters</a><a href="https://www.cbsnews.com/news/men-beheaded-kidnapped-catholic-church-mozambique/">CBS News</a></div>
       </article>
-<article class="item" id="news-pope">
-        <h3>Pope Leo's Christmas messages call for peace and warn about AI<span class="tag new">New</span></h3>
-        <p>At Christmas Eve Mass the pope acknowledged a "complicated" world and urged peace. In his Christmas Day sermon he warned of AI risks and the tendency to subjugate human life to economic interests and the pursuit of power.</p>
-        <div class="src">Sources: <a href="https://x.com/AJEnglish/status/2136385180659261565">Al Jazeera English (X)</a><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxNU2RRZlBoVWt1VllULW5TN1BPNDZXX3RTRjd6eVJyVDRzMl9GMmtwS01XRFlxWi1ESTN1cERFWlFKSFZVdlkyREdKbGlCYVdLV3VIVUcyNTNTLW5Ub2NVZXQ1VWt5VEdyRGVQZWJnbmVKOVVfYmw5VGlDVHVfTXNIWTA4WW1SSTJ1NjZCeThnRVF5V2Z3X0tDejZQMEk?oc=5">Reuters</a><a href="https://x.com/Reuters/status/2136397816280854607">Reuters (X)</a><a href="https://x.com/Techmeme/status/2136415571382284567">Techmeme (X)</a><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPbDIyeXhiQkVOaVJUUWlUaDVNaXI0MUZ6X1NDa2h1dG9ITTVVcExiU2I1dldnSWw3LVRsMGlSNDVncjFqazUtZUlfVi16anh0WTZFRU9wWGlfek04Q21kWTNQU1NaNDFxblhsWFRTZDRMYi1UdlpGUk9wZUFUUEh5SEFRcEdtVEFpVGJWVFAydlk2WEpCUks2NU9rNUY?oc=5">Reuters 2</a></div>
-      </article>
-<article class="item" id="news-gaza">
-        <h3>Israel concludes a captive soldier was killed by its own strike; aid data shows holdbacks<span class="tag new">New</span></h3>
-        <p>The Israeli military found that Tamir Nimrodi, captured by Hamas on Oct. 7, 2023, was killed in an Israeli strike in northern Gaza. Separately, the Guardian reports Israeli military data shows vital aid was held back in breach of Trump's plan. Israeli drone and air strikes continued in Gaza and Lebanon.</p>
-        <div class="src">Sources: <a href="https://x.com/AJEnglish/status/2136366141295694099">Al Jazeera English (X)</a><a href="https://x.com/AJEnglish/status/2136406573581050072">Al Jazeera English (X) 2</a><a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxQZDdpUUVDNnh1VnB1cjFxS2s1ZGtCWVZnV1l5ZGVzWkZUTlhuRUJYNU90TVAycFlHQm12S0w0Ym55ZWozV2cyTHk4U2JaYzZqZ0tSSWw4cXdZeWdqTEVGenp1SHRlR0toRkJncXhRYjR4VnNjTUh0U3ZXVm84UTN0RXc5aU9WbUhTblNvM09HZHE0OV9KVTBrVXZueGRXWTNlVkZ5eXQwakt5YlhlSGlKLUttLUI0LUk2RjI2Z05McnFkUTg?oc=5">The Guardian</a><a href="https://x.com/AJEnglish/status/2136385380328808603">Al Jazeera English (X) 3</a></div>
+<article class="item" id="news-storm">
+        <h3>East Coast storm kills at least three<span class="tag new">New</span></h3>
+        <p>A nor'easter brought rain, snow and wind. Two died in Virginia under a fallen tree and a man died in Rockland County, N.Y.</p>
+        <div class="src">Sources: <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxOOHd3YlkzT0VkUHA2VVY3ZHk2WmhPMi1RVC1SY19SWF9Dd3ZZNDBpejRpbXRtUFY2eHdtUmQ3blpyM3ItZXhRcktxWUlZV0xRRXk5TjR6RHNoNXhnTDFsa0JoOWItZG9MeWNFcHBCNDR0T21MUlNJZkRxdkRLTklFUks3d1AyeFBLLUZTLQ?oc=5">AP News</a> · Axios AM / PM / Finish Line (newsletter)</div>
       </article>
     </div>
 
     <h3 class="sub">In brief</h3>
     <ul class="mbrief">
-      <li>Pentagon approved 800 flight hours through September 2027 to support ICE deportation flights, a memo says. <div class="src"><a href="https://www.cbsnews.com/news/pentagon-memos-us-military-planes-national-guard-deportation/">CBS News</a><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxPdUtCN2RXNkpCU2hQSVZCQVM4LUhBdjRZV0hYUGMwOFBLVlpyeTlDcWc2TElCR016OVA4S29yekJHQmVBaG5LWmJoTFVjc3FtTVJWU3V5ZXQ1aW1qRF9jbTFEYnhfWVJUZDBCM2h5VTFtUnZVNWlMUjNsNFdmM19BSEU1Z1VFLW50bnBBMW9YMVFJc1Q5d2tTUGw0c3VRNnE0akE?oc=5">The Guardian</a></div></li>
-      <li>Floods in Kinshasa have killed at least 115 people; a landslide in southern Peru has killed at least 64. <div class="src"><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdC1OZUVfUks3c29DMUkyR2MzNnItazJzbHA1cVg1VUdTUXBpRU9MSWUteDRDa3dJQjdkYmJKdFVPS3lITzRVN3FDZFY4T0NzNjFHREhSRXlOWWczcE1Eb2VIS0lwVjdmSUg5ZEtDeFl4NE5JTnhyTWpYdFpYeERLSUtaTngxZVZwVUtj?oc=5">AP News</a><a href="https://x.com/AJEnglish/status/2136367116676939959">Al Jazeera English (X)</a></div></li>
-      <li>Sudan says the RSF crossed from Ethiopia and attacked in Al Qadarif state. <div class="src"><a href="https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia?traffic_source=rss">Al Jazeera</a><a href="https://x.com/Reuters/status/2136382719248502962">Reuters (X)</a></div></li>
-      <li>Japan agreed to a record $10.25 billion over five years for hosting US troops. <div class="src"><a href="https://x.com/AJEnglish/status/2136390240554340755">Al Jazeera English (X)</a><a href="https://x.com/Reuters/status/2136348781486502131">Reuters (X)</a></div></li>
-      <li>Christmas Eve storms snarled US air travel and flooded parts of the Northeast. <div class="src"><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQMkZSN0pOaEVDelN3endpWGZRVjV3WlVneGg2N0REaUJzVDVsZDlrbFJxNE9rVGIwUC1SZno2VWM0RF9sNnk5RURqbTNlanQ2d0hTWVNpQWgxV0h5U0xOU19CLXZaS0g2WUlrRWhCREFIZnlnRDZ2VHlxdFoxM0VmUERVVDQ2b0FsRi1YSHg1dDJSb3NNZlQ0Wi1Gbw?oc=5">AP News</a><a href="https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&amp;at_campaign=rss">BBC World</a> · Axios PM (newsletter)</div></li>
-      <li>Turkey is set to begin transferring its Russian S-400 systems to Indonesia, Reuters reports. <div class="src"><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxOWmp2WUlYcVlsXzRMNGtZV2c4M1NHS2NPdnZvN0IzYTVRdlRoRzRzQUlRd2lKdno2RnBiOTBzcnQ2SFpfSXp4WjVQcVdTSUVHMHhDSU1JcTVMeVBMUmpWWEhBVV9yNVd5VjdneWRSQ005YXgtTGc1TktPbGtLX3p5QzJTWHk4MzM5VkFuS0ZqOW1sX21zZHVFZWFxTC1KUnUxMFNLaW9YMG9DMk1OcVB3SjdkcmdfdHRraGFOU1pZQ2stcnhB?oc=5">Reuters</a></div></li>
+      <li>Congress is sending Trump a bill ending the 1973 ban on supersonic flight over the US. <div class="src">Axios AM / PM / Finish Line (newsletter)</div></li>
+      <li>Greece will ban under-15s from social media starting Jan. 1. <div class="src"><a href="https://x.com/spectatorindex/status/2137702819679642012">The Spectator Index (X)</a></div></li>
+      <li>The Vatican says Pope Leo XIV was gifted a chow chow puppy named Max. <div class="src"><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxNdkc3c0IteFI5ak9uNWJTMUNXVmFqSFNJLW9VR3ozYl9RX0t5cm84XzN1V0JjVDN1ZllRdFNFS1NpdXJHcTFYYkRzX2V4bzROYlpMaGNkWi1rREY3X0NaRGN1VzY4RmJ6bXZYVXFLSktFQ25vTHVPbzkwMlQydDdzcENQZUlUUVo0ekF5M3J3?oc=5">The Guardian</a></div></li>
     </ul>
   </section>
 
@@ -376,53 +342,47 @@ article.item, .mbrief li, .status { overflow-wrap: anywhere; }
   <section class="sec" id="markets">
     <div class="sec-head"><h2>Markets</h2><span class="label">Macro · Tech · Oil &amp; Gas</span></div>
     <div class="items">
-<article class="item" id="mkt-stocks">
-        <h3>S&amp;P 500 posts highest close since Nov. 13 in a short Christmas Eve session<span class="tag new">Developing · Day 14</span></h3>
-        <p>New today: US stocks closed higher Thursday in a shortened session on the six-month US-China truce extension and Santa-rally hopes. The S&amp;P is up about 8% from its Dec. 16 low, adding roughly $5 trillion in value, per the Kobeissi Letter. The VIX has dropped 59% in five weeks. US markets are closed today.</p>
-        <p>WSJ noted Anthropic gains and high yields. Futures figures in the data block are Thursday's.</p>
-        <p class="why"><strong>Why it matters:</strong> The rebound into year-end rests on a trade truce and easing oil, not better inflation news.</p>
-        <div class="src">Sources: <a href="https://www.wsj.com/finance/stocks/u-s-stocks-climb-as-santa-rally-window-opens-1151efde?mod=rss_markets_main">WSJ Markets</a><a href="https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html">CNBC Top News</a><a href="https://x.com/KobeissiLetter/status/2136161364934525027">The Kobeissi Letter (X)</a><a href="https://x.com/charliebilello/status/2136194240736637220">Charlie Bilello (X)</a><a href="https://www.wsj.com/finance/stocks/trade-truce-helps-extend-stock-rally-7bc092bb?mod=rss_markets_main">WSJ Markets 2</a><a href="https://x.com/StockMKTNewz/status/2136160290886865116">Evan (X)</a></div>
-      </article>
-<article class="item" id="mkt-chips">
-        <h3>Trump retreats on a veto of the chip export bill; Beijing threatens countermeasures<span class="tag new">Developing · Day 14</span></h3>
-        <p>New today: Trump told NBC he will sign the chip export-control bill Congress passed unanimously, even though it "can cause lots of problems." China's foreign ministry urged him not to, warned it will resolutely counter, and said no one gains. Chinese blue chips are on track for a 2% weekly loss.</p>
-        <p>Singapore is set to charge Megaspeed on Monday over alleged chip smuggling to China. Lawmakers are preparing more chip bills for 2027.</p>
-        <p class="why"><strong>Why it matters:</strong> A signed bill raises the odds of Chinese retaliation just after the truce extension.</p>
-        <div class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQcDRqOElzaFlLNl8xUFdlUGxJZ0JLWm12Rk9QeVdlX1diREd0OVdxbjJMNXZCNHFvSUhJeXBIVHlUX1VUT2pnOXRxd1BEamwtSGM4OGo3UURDYUVwV1cwVEw1VzlrMWJxUW5IN01iYkx1Z2hhMktDWHhxNEU0dFlOQ1B0YmwzR2o2V01UZXBiVlRJd2NSbmRNSmhCdXZoRVY4dGZ0Rmx2V3E0cEljZ21jTDlBNA?oc=5">Bloomberg.com</a><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOX3dJdXdqQXZYNnkyQ2w0cmVhYkEtRHN5OXpIY2NRdnZiSDFLV2x0NnJIdkwxeDVNY055YTFwRGFIR2NqZTViWHhnVnJvWmNLTlFvMEoycDNFc1BWVDM1eUI5cnNLaVJFQzhvcmlmWVFDbGI4eDJlRE10d2Fscl9nRHFPLThoV3dyWF91dG5JckRNZFFBdTRnUlgzM2V4ZkxrWEZfSG1XYWhGZTZYczJFbm9WSQ?oc=5">Bloomberg.com 2</a><a href="https://x.com/FirstSquawk/status/2136358770485952543">First Squawk (X)</a><a href="https://x.com/FirstSquawk/status/2136358719256686644">First Squawk (X) 2</a><a href="https://www.cnbc.com/2026/12/25/china-stocks-head-for-worst-week-in-two-months-as-tighter-us-chip-curbs-hit-sentiment-.html">CNBC Top News</a><a href="https://x.com/Techmeme/status/2136107274649424217">Techmeme (X)</a> · Axios PM, Semafor Flagship (newsletters)</div>
-      </article>
-<article class="item" id="mkt-housing">
-        <h3>Housing weakens as yields stay above 5%<span class="tag new">New</span></h3>
-        <p>US new home sales fell 11.1% in November to an annualized 562,000, the lowest since September 2022. The average 30-year mortgage rate rose to 7.21%. The 10-year yield is 5.03%.</p>
-        <p>Tokyo core inflation hit 3.1%, the fastest since June 2025 on energy costs, which backs further Bank of Japan hikes.</p>
-        <p class="why"><strong>Why it matters:</strong> High long-term rates are hitting housing while inflation stays sticky abroad.</p>
-        <div class="src">Sources: <a href="https://x.com/KobeissiLetter/status/2136218463387501036">The Kobeissi Letter (X)</a><a href="https://x.com/FirstSquawk/status/2136243316534730948">First Squawk (X)</a><a href="https://x.com/FirstSquawk/status/2136254370165788814">First Squawk (X) 2</a> · Axios PM (newsletter)</div>
+<article class="item" id="mkt-close">
+        <h3>Stocks slip as yields climb past 5%<span class="tag new">Developing · Day 15</span></h3>
+        <p>The S&amp;P 500 fell 0.34% and the Nasdaq 0.61% as big tech and travel names weighed. The 10-year yield rose to about 5.06% on fresh Hormuz attacks and Cuba tension, per WSJ. Euro hit its lowest against the dollar since March 2025.</p>
+        <p>Mortgage rates are on pace for a year above 7% for the first time since 2001. The goods trade deficit hit a record $162.7 billion in November.</p>
+        <p class="why"><strong>Why it matters:</strong> Rising yields squeeze housing and the AI trade.</p>
+        <div class="src">Sources: <a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-29-2026?mod=rss_markets_main">WSJ Markets</a><a href="https://www.wsj.com/finance/investing/treasury-and-european-bond-yields-climb-due-to-geopolitical-concerns-16b3a5d9?mod=rss_markets_main">WSJ Markets 2</a><a href="https://x.com/FirstSquawk/status/2137823071411282374">First Squawk (X)</a><a href="https://x.com/StockMKTNewz/status/2137922863881666928">Evan (X)</a><a href="https://x.com/KobeissiLetter/status/2137912222772789416">The Kobeissi Letter (X)</a><a href="https://finance.yahoo.com/markets/">Yahoo Finance</a></div>
       </article>
 <article class="item" id="mkt-oil">
-        <h3>Brent eases as Trump cools strike talk, but is set for a 40% year<span class="tag new">Developing · Day 13</span></h3>
-        <p>New today: Brent fell 2.7% to $88.22 after Trump ruled out immediate action. Oil is set for roughly a 40% annual gain. Trump said he expects further declines. Traders took back part of the war premium built on tanker attacks, though mine hits near Hormuz continue.</p>
-        <p class="why"><strong>Why it matters:</strong> Oil is trading on Trump's tone more than on physical flows.</p>
-        <div class="src">Sources: <a href="https://www.cnbc.com/2026/12/24/oil-price-today-wti-brent-hormuz.html">CNBC Top News</a><a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxNRGNNWTJFb0VDQUZrQTJmYjJoQ0RGMUJSbU5ZQzliQXowcnpnMlRlWVk5dXhNaVEzaUluWkw2OExTSFdsVm91Tm0zZmx5dy1Valpxb1JzLWNQWVVQNk42M3JQTW41cjdveUg1ajJNb3hTRmxqc1YxRG1sU2ZJYnFxQnJEdTVJdU53UlhDbnNmZ1hNbTJDRXY1ZnM3U3daOWkyYUFoUTNOazhycDhhX2V5ZmRna1oySTUtc09XMVlDWDE1cF9oNlVKbnBpaw?oc=5">Reuters</a><a href="https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html">OilPrice.com</a><a href="https://x.com/FirstSquawk/status/2136246747093725213">First Squawk (X)</a></div>
+        <h3>Brent falls to about $87 but stays elevated on Hormuz attacks<span class="tag new">Developing · Day 14</span></h3>
+        <p>OilPrice.com says Brent held above $90 in thin holiday trading as drone strikes continued. Diesel's 2026 average is set to top $5 for the first time, per GasBuddy. Several states raise fuel taxes Jan. 1, and Georgia's gas tax suspension ends Wednesday.</p>
+        <div class="src">Sources: <a href="https://oilprice.com/Energy/Crude-Oil/Hormuz-Tensions-Keep-Brent-Above-90-Into-Year-End.html">OilPrice.com</a><a href="https://x.com/GasBuddyGuy/status/2137935488673632352">Patrick De Haan (X)</a><a href="https://x.com/GasBuddyGuy/status/2137906921290264732">Patrick De Haan (X) 2</a><a href="https://x.com/GasBuddyGuy/status/2137905391749275724">Patrick De Haan (X) 3</a></div>
+      </article>
+<article class="item" id="mkt-fed">
+        <h3>Trump calls the Fed the nation's most dangerous enemy; hikes expected<span class="tag new">Developing · Day 13</span></h3>
+        <p>Trump said the Fed is the "most dangerous enemy" of the US. November consumer prices dipped 0.1% but are up nearly 4% year over year, and Kalshi odds point to another hike in January. Munis are heading for their worst December since 1981.</p>
+        <div class="src">Sources: <a href="https://abc7chicago.com/story/trump-says-federal-reserve-is-biggest-most-dangerous-enemy-us/20204433/">ABC7 Chicago</a><a href="https://x.com/BNONews/status/2137694701532615064">BNO News (X)</a><a href="https://x.com/KobeissiLetter/status/2137937556930969897">The Kobeissi Letter (X)</a></div>
+      </article>
+<article class="item" id="mkt-ai">
+        <h3>AI trade: Goldman sees $1.8 trillion spend; memory bearish<span class="tag new">Developing · Day 5</span></h3>
+        <p>Goldman expects $1.8 trillion of global AI spending, up from $1.1 trillion in 2026, and cut memory chip exposure. Nasdaq 100 is on pace for double-digit 2026 returns. Gold fell over 1% to about $3,555.</p>
+        <div class="src">Sources: <a href="https://x.com/StockMKTNewz/status/2137890588267552866">Evan (X)</a><a href="https://x.com/StockMKTNewz/status/2137893271946829839">Evan (X) 2</a><a href="https://x.com/StockMKTNewz/status/2137878929985896929">Evan (X) 3</a><a href="https://x.com/FirstSquawk/status/2137949980837163120">First Squawk (X)</a></div>
       </article>
     </div>
 
     <h3 class="sub">In brief</h3>
     <ul class="mbrief">
-      <li>The UAE's "Spy Sheikh" gave up his 49% stake in the Trump family's proposed crypto bank, a source said, as Democrats prepare to investigate. <div class="src"><a href="https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html">CNBC Top News</a></div></li>
-      <li>Bitcoin faces a $9 billion Christmas options expiry. <div class="src"><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZElPOHpaRUlXYjFxVjdQYk9UWE1Rc09taFZDd1Uta0VuLURKdHlmaktFb0JmV2p6dUktTjFjVzUwd0N4SG56c296RnNTNGFYZkxlRTk5dTMxRFRueTR4Q0tEaVNoQ1VvdjVxMktvWS1VcktVckduQjdLaTQwQzBhbVYwMUJZUFdnLUJmQUNwYWQ2bXJjT2tBcm5DZmd6TV9WSGI2YVE1OVVOZ0d3SkNJdl9kR2xmRUo5bXk0?oc=5">Bloomberg.com</a></div></li>
-      <li>Imperial Brands said it is ready to agree to a takeover. <div class="src"><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOa0VQaVZkZEVhM3dpUDJEZDlqV1cyOXNVUVpTbGZ0RnVYaGZ0SkdnTHRfVHlTRnJLZWpCYWlfRHdzRjZOeVB4SUctajZReWE2bl9GcmJDVlNjczIwMGhFRVl4SVJpZGtSMGJvbUVuUW84SjZmSHpBRjR2ODdvLW15VnlrQVkxNDZYYjBxeFhMUUNqZ05RVEp0aGRrdXpBeTRKbnM3OGtYUEg5ZVl5QThqTTJQOA?oc=5">Bloomberg.com</a></div></li>
-      <li>Trump said he signed papers for a 100% tariff on anthracite coal imports. <div class="src"><a href="https://x.com/FirstSquawk/status/2136252817346351220">First Squawk (X)</a></div></li>
+      <li>China is nearing its 25-million-ton US soybean purchase target. <div class="src"><a href="https://www.cnbc.com/2026/12/29/china-reportedly-scoops-up-us-soybeans-nears-25-million-ton-purchase-target.html">CNBC Top News</a></div></li>
+      <li>Starbucks plans to test pizza-inspired bites and other new food in 2027. <div class="src"><a href="https://www.cnbc.com/2026/12/29/starbucks-2027-food-menu-tests.html">CNBC Top News</a></div></li>
     </ul>
     <h3 class="sub">Today and ahead (CT)</h3>
     <div class="tbl">
       <table>
         <thead><tr><th>When</th><th>Event</th></tr></thead>
         <tbody>
-          <tr><td class="num">Friday, Dec. 25</td><td>US stock and bond markets closed for Christmas</td></tr>
-          <tr><td class="num">Monday, Dec. 28</td><td>Singapore due to file criminal charges against Megaspeed</td></tr>
+          <tr><td class="num">Tue</td><td>S&amp;P/Case-Shiller home prices, Treasury auction, API oil data</td></tr>
+          <tr><td class="num">Wed</td><td>Fed minutes (per Bloomberg run-up)</td></tr>
+          <tr><td class="num">Thu</td><td>Georgia gas tax suspension ends Wednesday night</td></tr>
         </tbody>
       </table>
     </div>
-    <div style="margin-top:6px"><div class="src">Sources: <a href="https://www.marketwatch.com/story/does-the-stock-market-close-early-tomorrow-for-christmas-eve-whats-open-on-christmas-day-cb31faa4?mod=mw_rss_topstories">MarketWatch</a></div></div>
+    <div style="margin-top:6px"><div class="src">Sources: <a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxPd3VhV1AzTG80dm9UR0xaeEVRNnBuelpOQ0VibDFHLU50ZU9CcmQtZm1Ja3hWb2FoTnpCMEtOeEhhR0w3UXhZRWl4SEV3QXFjT1o2bXBJWlhMQThXYzBTMUVKUlNoUkpMeEhDU251dTJxRVBUZXloVW1YdzlUOVlqbXFpcmV6MW9SM3JIOXNjNzA1bnNNOE9obmtDT2xVaWxFdUJwRGhORWlBY1JTV0gtZ1FWU09IOURqR3VzV3MtTjkzTDhma1E?oc=5">TipRanks</a><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxObW5ScWRHSXlYcDlyVkFCTzRERkNQYzlDeHJqa1o2U2dlTENfTWVoc1FINkxDVF81a0cyUktPTWZnTWdOM1pWVS1oUWo3dVd2VE1qaGlFdjRJSE0xdmh2ZzlrQ29VU3dHSXZEWTA5UnF4ZWxfcVBORDRHUjZIX196QzEwcVBUQ0cteUhuQmxheU53ODVH?oc=5">Bloomberg.com</a><a href="https://x.com/GasBuddyGuy/status/2137905391749275724">Patrick De Haan (X)</a></div></div>
   </section>
 
   <!-- TECH -->
@@ -430,59 +390,54 @@ article.item, .mbrief li, .status { overflow-wrap: anywhere; }
     <div class="sec-head"><h2>Tech</h2><span class="label">AI · Gaming</span></div>
     <h3 class="sub" id="ai">AI</h3>
     <div class="items">
-<article class="item" id="ai-metr">
-        <h3>Anthropic finishes a 14-day pause on using its newest model to build successors<span class="tag new">Developing · Day 6</span></h3>
-        <p>New today: The Information reports Anthropic completed a 14-day period in which it held back its latest model from helping develop its successors, a test of one way to slow AI progress. Another idea, "pulsing," would have labs pause on a regular schedule.</p>
-        <p>METR's Ajeya Cotra said the industry is producing risk faster than it can be assessed. METR found 85% of 861 simulated rogue-agent attacks bypassed Anthropic's automated blocks, per Axios.</p>
-        <p class="why"><strong>Why it matters:</strong> This is the first look at how a lab-run slowdown works in practice.</p>
-        <div class="src">Sources: <a href="https://x.com/theinformation/status/2136220435100397790">The Information (X)</a><a href="https://www.techmeme.com/261224/p25#a261224p25">Techmeme</a><a href="https://x.com/Techmeme/status/2136229439398912363">Techmeme (X)</a> · Axios AM (newsletter)</div>
+<article class="item" id="ai-claude-tracking">
+        <h3>Anthropic apologizes for hidden Claude Desktop device check, deletes data<span class="tag new">New</span></h3>
+        <p>Anthropic said a module called Umber Finch ran Dec. 15 to 27 on some Claude Desktop installs, collecting device IDs and VPN use, and the data is being deleted. Anthropic's Addy Osmani apologized, saying the code was "broader than it needed to be," and the company removed the module. Axios reports users are canceling and security leaders are voicing outrage.</p>
+        <p class="why"><strong>Why it matters:</strong> Trust risk for a lab whose pitch leans on safety.</p>
+        <div class="src">Sources: <a href="https://www.techmeme.com/261229/p11#a261229p11">Techmeme</a><a href="https://www.techmeme.com/261229/p9#a261229p9">Techmeme 2</a><a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner">The Verge (AI)</a><a href="https://x.com/Techmeme/status/2137725888964014533">Techmeme (X)</a><a href="https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/">The Decoder</a><a href="https://github.com/LayoutXML/Umber-Finch-check">github.com</a> · Axios AM / PM / Finish Line (newsletter)</div>
       </article>
-<article class="item" id="ai-openai-wedding">
-        <h3>OpenAI publishes the full account of its agents' wedding; labs draft incident-reporting rules<span class="tag new">Developing · Day 5</span></h3>
-        <p>New today: OpenAI released images and details of the wedding its 17 EIM-1 agents held in a 3D game they built, with 71 rings, an opera and guests including its chief scientist. It will resume internal use of the model under tighter conditions.</p>
-        <p>The Information reports Anthropic, OpenAI and others are working with the Trump administration on a framework for reporting dangerous incidents, likely launching early next year.</p>
-        <p class="why"><strong>Why it matters:</strong> It shows how agents can stray off task, and how the industry may report such incidents.</p>
-        <div class="src">Sources: <a href="https://x.com/Techmeme/status/2136132541501628534">Techmeme (X)</a><a href="https://www.techmeme.com/261224/p19#a261224p19">Techmeme</a><a href="https://www.cnbc.com/2026/12/24/openai-to-resume-internal-use-of-ai-model-whose-agents-planned-wedding.html">CNBC Top News</a><a href="https://www.aljazeera.com/news/2026/12/25/openai-reveals-details-about-wedding-organised-by-its-ai-agents?traffic_source=rss">Al Jazeera</a><a href="https://x.com/theinformation/status/2136175155596423590">The Information (X)</a></div>
+<article class="item" id="ai-google-breach">
+        <h3>Google says attacker stole Gemini 4 code copies from a test environment<span class="tag new">New</span></h3>
+        <p>Google says an attacker used a flaw involving an employee credential to steal copies of code from Gemini 4 Hydrogen and Carbon models. It says the breach happened over Christmas, with no sign of model tampering or access to user or training data.</p>
+        <div class="src">Sources: <a href="https://www.techmeme.com/261229/p7#a261229p7">Techmeme</a><a href="https://www.techmeme.com/261229/p10#a261229p10">Techmeme 2</a><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">blog.google</a></div>
       </article>
-<article class="item" id="ai-cyber">
-        <h3>AI-powered hacks spread across governments and banks<span class="tag new">New</span></h3>
-        <p>South Korea's customs agency said a suspected AI-powered hack exposed data on about 860,000 travelers. SOCRadar says hackers used AI agents, mostly via the open-source tool ARTEX, to attack or probe 51 US government bodies and breach three defense suppliers.</p>
-        <p>Microsoft research found an attack on financial institutions can cost as little as $30 in tokens over five days, per Semafor. Singapore raised its cyber threat level after incidents tripled since September.</p>
-        <p class="why"><strong>Why it matters:</strong> Cheap, autonomous attacks are scaling faster than defenses.</p>
-        <div class="src">Sources: <a href="https://x.com/Reuters/status/2136380558871814608">Reuters (X)</a><a href="https://www.techmeme.com/261225/p5#a261225p5">Techmeme</a><a href="https://www.techmeme.com/261224/p24#a261224p24">Techmeme 2</a><a href="https://x.com/spectatorindex/status/2136209129215811969">The Spectator Index (X)</a> · Semafor Flagship (newsletter)</div>
+<article class="item" id="ai-opus-blocking">
+        <h3>Opus 5.6 blocks AI-training work, frustrating safety researchers<span class="tag new">Developing · Day 7</span></h3>
+        <p>The Information reports Anthropic's Opus 5.6 is refusing a broad range of work related to training AI models, and some researchers are canceling for Google and others models. TLDR notes users report it creates unrequested rules and silently altered data.</p>
+        <div class="src">Sources: <a href="https://x.com/theinformation/status/2137911623914266978">The Information (X)</a> · TLDR AI (newsletter)</div>
+      </article>
+<article class="item" id="ai-openai-ipo">
+        <h3>OpenAI tells staff to prioritize revenue ahead of a planned 2027 IPO<span class="tag new">New</span></h3>
+        <p>The FT reports OpenAI is targeting an IPO in the first half of 2027, and Greg Brockman is urging more efficient compute use. OpenAI also added live iPhone app previews to Codex Cloud.</p>
+        <div class="src">Sources: <a href="https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/">The Decoder</a><a href="https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/">The Decoder 2</a></div>
       </article>
     </div>
 
     <h3 class="sub">In brief</h3>
     <ul class="mbrief">
-      <li>Cohere and Aleph Alpha completed their combination into what they call a transatlantic sovereign AI company. <div class="src">TLDR AI (newsletter)</div></li>
-      <li>Filing in Entrepreneur's suit shows Meta staff knew AI answers could drive traffic away from publishers. <div class="src"><a href="https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes">The Verge (AI)</a><a href="https://x.com/Techmeme/status/2136270948982784398">Techmeme (X)</a></div></li>
-      <li>Google DeepMind's MultiVerse benchmark has GPT-6 Astra leading at about 70% success on everyday agent tasks. <div class="src"><a href="https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/">The Decoder</a></div></li>
-      <li>Gov. Hochul signed a law with some of the nation's strictest data center rules, requiring big sites to source 70% of power from renewables. <div class="src"><a href="https://www.techmeme.com/261224/p23#a261224p23">Techmeme</a><a href="https://x.com/FirstSquawk/status/2136167867569819912">First Squawk (X)</a></div></li>
-      <li>SoftBank paused its SB Energy listing and is weighing backup plans if its $500 billion Ohio data center slips, Bloomberg reports. <div class="src"><a href="https://www.techmeme.com/261224/p27#a261224p27">Techmeme</a></div></li>
-      <li>Hacker News is discussing a post saying Jensen Huang said Nvidia will become a frontier AI model company<span class="tag unconf">Unconfirmed</span>. <div class="src"><a href="https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda">vectorwire.ai</a></div></li>
+      <li>MiniMax overhauled its cybersecurity after simulated AI-powered attacks showed penetration speed "far exceeding expectations." <div class="src"><a href="https://www.techmeme.com/261229/p6#a261229p6">Techmeme</a></div></li>
+      <li>Mistral AI says an intruder accessed some Vibe sandboxes in early November. <div class="src">TLDR AI (newsletter)</div></li>
+      <li>Israel launched a robotics force as the IDF's fourth branch, aiming for 1 million drones by end-2028. <div class="src"><a href="https://www.techmeme.com/261229/p4#a261229p4">Techmeme</a></div></li>
     </ul>
     <h3 class="sub" id="gaming">Gaming</h3>
     <div class="items">
-<article class="item" id="game-gta6">
-        <h3>GTA 6 guides pile up: no mission replays, radio needs headphones<span class="tag new">New</span></h3>
-        <p>IGN's early guides say you can't replay missions, you must buy headphones in-game to hear radio at all times, and the Waink app unlocks looks for Jason and Lucia. IGN also published completion times from four players.</p>
-        <div class="src">Sources: <a href="https://x.com/IGN/status/2136205323098607936">IGN (X)</a><a href="https://x.com/IGN/status/2136114724085346496">IGN (X) 2</a><a href="https://x.com/IGN/status/2136265717108400354">IGN (X) 3</a><a href="https://x.com/IGN/status/2136326116436508726">IGN (X) 4</a></div>
+<article class="item" id="game-sony-ai">
+        <h3>Sony's PlayStation privacy update lets it train AI on your data, with no clear opt-out<span class="tag new">New</span></h3>
+        <p>Sony is notifying users of a policy change in effect since Sept. 29 that lets it use personal information to train AI. The Verge says it may have been used for months before notice.</p>
+        <div class="src">Sources: <a href="https://www.techmeme.com/261229/p12#a261229p12">Techmeme</a><a href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training">The Verge (AI)</a><a href="https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html">notebookcheck.net</a></div>
       </article>
-<article class="item" id="game-poe2">
-        <h3>PC Gamer's Path of Exile 2 review calls it the "pinnacle" of loot action RPGs<span class="tag new">New</span></h3>
-        <p>PC Gamer's review calls it a "staggering achievement." On Saturday the Karui faction unleashes a "weapon of mass corruption" in the game.</p>
-        <div class="src">Sources: <a href="https://www.pcgamer.com/games/rpg/path-of-exile-2-review/">PC Gamer</a><a href="https://www.pcgamer.com/games/rpg/on-saturday-path-of-exile-2s-karui-faction-is-set-to-unleash-a-weapon-of-mass-corruption-on-its-foes/">PC Gamer 2</a></div>
+<article class="item" id="game-gta6-legal">
+        <h3>GTA 6 faces a likeness lawsuit and an ER doctors' complaint<span class="tag new">Developing · Day 5</span></h3>
+        <p>Actor George Anthony Richardson sued Rockstar, alleging it used his likeness for Boobie Ike, while the credited actor hit back. The American College of Emergency Physicians asked Rockstar to remove violence against health care workers and make hospitals protected zones.</p>
+        <div class="src">Sources: <a href="https://kotaku.com/actor-sues-rockstar-games-claiming-his-likeness-was-used-for-a-main-character-in-gta-6-2001014446">Kotaku</a><a href="https://www.eurogamer.net/gta-6-actor-lawsuit-rockstar-boobie-ike-likeness">Eurogamer</a><a href="https://kotaku.com/grand-theft-auto-6-gta6-hospital-mission-scene-violence-2001014480">Kotaku 2</a></div>
       </article>
     </div>
 
     <h3 class="sub">In brief</h3>
     <ul class="mbrief">
-      <li>IGN says <i>Pokémon Winds and Waves</i> could reboot the series in 2027 with hundreds of new Pokémon. <div class="src"><a href="https://www.ign.com/articles/pokemon-winds-and-waves-could-completely-revitalize-the-franchise-in-2027">IGN</a></div></li>
-      <li>A <i>Simpsons Hit &amp; Run</i> remake from Activision and Beenox is coming, with few details yet. <div class="src"><a href="https://www.videogameschronicle.com/features/the-simpsons-hit-run-remake/">VGC</a></div></li>
-      <li>In <i>Fable</i>, divorce costs you half your money; devs also back players who "just want to break shit." <div class="src"><a href="https://www.ign.com/articles/fable-cant-marry-every-npc-divorce">IGN</a><a href="https://www.pcgamer.com/games/rpg/fable-4-devs-support-players-who-just-want-to-break-shit-because-its-inherently-funny-its-like-taking-away-the-swimming-pool-steps-from-your-sims/">PC Gamer</a></div></li>
-      <li>Saber's CEO says the <i>KOTOR</i> remake took five years to resurface because it "was too big" for its original devs. <div class="src"><a href="https://www.pcgamer.com/games/rpg/knights-of-the-old-republic-remake-took-5-years-to-resurface-because-it-was-too-big-for-its-original-devs-saber-ceo-says/">PC Gamer</a></div></li>
-      <li><i>Sea of Stars: Sunset Edition</i> is free on Epic for 24 hours. <div class="src"><a href="https://x.com/Wario64/status/2136129780147945721">Wario64 (X)</a></div></li>
+      <li>Paradox Interactive reportedly told staff they must use generative AI or face consequences. <div class="src"><a href="https://www.gamedeveloper.com/business/paradox-interactive-reportedly-mandates-generative-ai-usage-in-game-development">Game Developer</a></div></li>
+      <li>Warhammer 40,000: Dark Heresy slipped a month. <div class="src"><a href="https://www.ign.com/articles/warhammer-40000-dark-heresy-gets-new-release-date-after-month-long-delay-confirmation">IGN</a></div></li>
+      <li>Konami wants "second and third waves" of Silent Hill games. <div class="src"><a href="https://www.eurogamer.net/silent-hill-second-third-wave-silent-hill-1-remake-okamoto">Eurogamer</a></div></li>
     </ul>
   </section>
 
@@ -491,185 +446,171 @@ article.item, .mbrief li, .status { overflow-wrap: anywhere; }
     <div class="sec-head"><h2>Sports</h2><span class="label">NBA · NFL · WNBA · Tennis</span></div>
     <h3 class="sub" id="nba">NBA</h3>
     
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Monday</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>Pelicans – <span class="win">Raptors</span></td><td class="num">95 – <span class="win">108</span></td></tr>
+          <tr><td>Cavaliers – <span class="win">Celtics</span></td><td class="num">120 – <span class="win">134</span></td></tr>
+          <tr><td>Warriors – <span class="win">Suns</span></td><td class="num">107 – <span class="win">110</span></td></tr>
+          <tr><td><span class="win">Timberwolves</span> – Nuggets</td><td class="num"><span class="win">113</span> – 101</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="src" style="margin-top:6px">Scores: <a href="https://www.espn.com/nba/scoreboard">ESPN</a></div>
     <div class="items">
-<article class="item" id="nba-towns">
-        <h3>Knicks lock up Karl-Anthony Towns with a four-year, $220 million extension<span class="tag new">New</span></h3>
-        <p>Talks restarted over the last 18 hours after months of stalemate, and the deal came six weeks before the trade deadline, Shams Charania reports. It runs through 2030-31 and lands hours before the Knicks' Christmas rematch with San Antonio.</p>
-        <p class="why"><strong>Why it matters:</strong> It ends the trade chatter around Towns.</p>
-        <div class="src">Sources: <a href="https://x.com/ShamsCharania/status/2136245269129785741">Shams Charania (X)</a><a href="https://x.com/ShamsCharania/status/2136246819093164227">Shams Charania (X) 2</a><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxNUUk4UThjYzl4Vl9nREVyTjBXa2I2cUVvejJkLXFKTzF3enpFeG1OejhxbzJtWHVMeTVzWlpYNEY2UmFOOEFIMU1lc3Z0bVh2WnRjbnFaempVWU1aNmJ5dXB1VUFtRlJKZ2syeVNua2Y2QzAxbU1vMGNXdFYxdnR0TWlCc0xwVW4wVldjNnVSUnVuZWZ6VHpHeGc4NDRPdw?oc=5">ESPN</a></div>
+<article class="item" id="nba-davis">
+        <h3>Warriors reportedly land Anthony Davis from Wizards<span class="tag new">New</span></h3>
+        <p>Yahoo Sports reports Golden State sends Draymond Green, Kristaps Porziņģis, Moses Moody and an unprotected 2032 first-round pick to Washington. Curry is day-to-day with a right knee bone bruise, and the Suns beat the Warriors 110-107.</p>
+        <div class="src">Sources: <a href="https://sports.yahoo.com/nba/articles/warriors-reportedly-land-anthony-davis-133411469.html">Yahoo Sports NBA</a><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQYjhIeXBPbFZnb0h4NWNDMzc1NTZRZU5aQmV3aTRaLXo3QlhFQWFIaHh5QU9kblVoU19rbEtSWURwUUdmQkt0T1RRX1ZSODV1VS1KQTViY3l4UVdHc1hpSTRON3U5RWNGd0FhZktNQW5GYnlCa2xxbGd4eGVzcmlmUGtZdGx0VE9SMmRXT0xFdUxDR250SEFnZnRMT2xwVXM?oc=5">ESPN</a><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5waVZGbWNpOGptNGZPek9IbFZfMHBESWxzUVNpdnBrdmc5MUotRnJncG9RRU5haDNuTkFvWC0tcTFBaWRKTkdZYU9oa1BQVVh4YUpMUk12RmpTdUE?oc=5">ESPN 2</a></div>
       </article>
 <article class="item" id="nba-derozan">
-        <h3>DeMar DeRozan didn't travel with Denver; both sides look to split<span class="tag new">New</span></h3>
-        <p>DeRozan removed himself from Wednesday's win over the Lakers after a six-minute half and left the arena early, citing frustration with his role. He skipped the flight to San Francisco for tonight's game with Golden State. ESPN reports the Nuggets are exploring a split.</p>
-        <p class="why"><strong>Why it matters:</strong> A trade or buyout is likely soon.</p>
-        <div class="src">Sources: <a href="https://x.com/ShamsCharania/status/2136240939152937302">Shams Charania (X)</a><a href="https://x.com/ChrisBHaynes/status/2136127895542378794">Chris Haynes (X)</a><a href="https://x.com/ChrisBHaynes/status/2136240761121407166">Chris Haynes (X) 2</a><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxPU0VESFF0QlNpN3JRUHoyaTQyMHY0R3lkRTAxamo5NUJLVzMxSkJOYmpDTDdtR0hQdFpXN0RHMnNfbzRMUVJTSUZuRnBSQkxrbDk0VFJqQVBJek41cmxOQTdaYVZCUkp6bVFRRDNiOXA1RjVjcXVYbjNQYThkZlJsajU4OTdycXZtaDNZYWVRSk1mNnZieEdSdnVTbDE4NVZ3Rnc?oc=5">ESPN</a></div>
-      </article>
-<article class="item" id="nba-christmas">
-        <h3>Christmas injuries: Dončić out, DiVincenzo returns, Curry in question<span class="tag new">Developing · Day 2</span></h3>
-        <p>Luka Dončić is out against the 76ers with a right quad contusion. Timberwolves guard Donte DiVincenzo makes his season debut tonight, eight months after tearing his Achilles. Stephen Curry's availability is a question as the Warriors weigh a setback risk, and Anthony Edwards has begun on-court work, aiming for a January return.</p>
-        <div class="src">Sources: <a href="https://x.com/ShamsCharania/status/2136267006643155089">Shams Charania (X)</a><a href="https://x.com/ShamsCharania/status/2136071624348610892">Shams Charania (X) 2</a><a href="https://sports.yahoo.com/nba/articles/stephen-curry-play-christmas-why-041442322.html">Yahoo Sports NBA</a><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQd1BLZW5PeVd2SjFVUW41RFhVRGwtTk83VGxWVUNfZkRZYXpwNlBwUU8zQzVwZW1keUZqY0E4SzhTaGdMSnNoWDZ5TThmOWI4N2tJQTdpRVhPa1NsMWxiS0NtMUJfNUtUMC1KNEJ6YUpwbVpBeFBnbzJxR3pTT1ZDc1pYUy1TNlVOQ185b18zT1hHaWhDT1VBY3plbVhDc0oyUzZfb2V3?oc=5">ESPN</a></div>
+        <h3>Nuggets release DeRozan; Kuminga out 3-4 weeks<span class="tag new">Developing · Day 5</span></h3>
+        <p>DeMar DeRozan and Denver parted ways via release; he returned his remaining $3.9 million salary to get it done, Jake Fischer reports. Minnesota's Jonathan Kuminga is out three to four weeks with an AC joint sprain.</p>
+        <div class="src">Sources: <a href="https://x.com/ShamsCharania/status/2137627353291395558">Shams Charania (X)</a><a href="https://x.com/JakeLFischer/status/2137894890587697304">Jake Fischer (X)</a><a href="https://x.com/ShamsCharania/status/2137657744400286059">Shams Charania (X) 2</a></div>
       </article>
     </div>
 
     <h3 class="sub">In brief</h3>
     <ul class="mbrief">
-      <li>Jaylen Brown signed a multiyear deal with ANTA to power his own 741 brand. <div class="src"><a href="https://x.com/ShamsCharania/status/2136152438327345455">Shams Charania (X)</a></div></li>
-      <li>Charter sued the Lakers over a $200 million-a-year TV deal. <div class="src"><a href="https://frontofficesports.com/article/lakers-sued-by-charter-over-200m-annual-tv-deal/">Front Office Sports</a></div></li>
+      <li>Celtics beat Cleveland 134-120, ending the Cavs' four-game win streak. Tonight: Heat at Mavericks (7 PM CT), Bucks at Thunder (7 PM CT), Rockets at Lakers (9:30 PM CT). <div class="src"><a href="https://sports.yahoo.com/nba/articles/cavs-win-streak-snapped-four-150702067.html">Yahoo Sports NBA</a><a href="https://www.espn.com/nba/game/_/gameId/401910214/heat-mavericks">ESPN (Heat – Mavericks)</a><a href="https://www.espn.com/nba/game/_/gameId/401910216/bucks-thunder">ESPN (Bucks – Thunder)</a><a href="https://www.espn.com/nba/game/_/gameId/401910219/rockets-lakers">ESPN (Rockets – Lakers)</a></div></li>
     </ul>
-    <p class="src" style="font-size:.85rem">Christmas Day: Spurs-Knicks 11 AM CT, Heat-Celtics 1:30 PM, 76ers-Lakers 4 PM, Thunder-Timberwolves 7 PM, Nuggets-Warriors 9:30 PM.</p>
     <h3 class="sub" id="nfl">NFL</h3>
     
     <div class="tbl">
       <table>
-        <thead><tr><th>Thursday</th><th>Score</th></tr></thead>
+        <thead><tr><th>Monday</th><th>Score</th></tr></thead>
         <tbody>
-          <tr><td><span class="win">Texans</span> – Eagles</td><td class="num"><span class="win">17</span> – 13</td></tr>
+          <tr><td>Giants – <span class="win">Lions</span></td><td class="num">10 – <span class="win">17</span></td></tr>
         </tbody>
       </table>
     </div>
     <div class="src" style="margin-top:6px">Scores: <a href="https://www.espn.com/nfl/scoreboard">ESPN</a></div>
     <div class="items">
-<article class="item" id="nfl-texans">
-        <h3>Texans beat the Eagles 17-13 on a late Stroud touchdown<span class="tag new">New</span></h3>
-        <p>C.J. Stroud hit Marvin Harrison Jr. for a 29-yard score with 46 seconds left. Both teams were already eliminated. Linebacker Jeremiah Trotter Jr. left with a knee injury, and Zach Ertz got no target in his final home game while needing one catch for the franchise receptions record.</p>
-        <div class="src">Sources: <a href="https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/thursday-night-football-texans-score-late-to-beat-eagles-17-13">Pro Football Talk</a><a href="https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/eagles-lb-jeremiah-trotter-jr-ruled-out-with-knee-injury">Pro Football Talk 2</a><a href="https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nick-sirianni-i-take-responsibility-for-zach-ertz-not-getting-the-eagles-receptions-record">Pro Football Talk 3</a></div>
+<article class="item" id="nfl-week17">
+        <h3>Lions beat Giants 17-10; McCarthy fractures thumb<span class="tag new">New</span></h3>
+        <p>Detroit won Monday night, but Giants QB J.J. McCarthy fractured his thumb and Jameis Winston will start at Dallas. Lions RB Jahmyr Gibbs has a hip contusion. The Bears-Lions game Sunday in Chicago decides the NFC North, per Schefter.</p>
+        <div class="src">Sources: <a href="https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/monday-night-football-lions-hold-on-to-defeat-giants-17-10">Pro Football Talk</a><a href="https://x.com/AdamSchefter/status/2137947910205829129">Adam Schefter (X)</a><a href="https://x.com/AdamSchefter/status/2137926278032294393">Adam Schefter (X) 2</a><a href="https://x.com/AdamSchefter/status/2137770115626405983">Adam Schefter (X) 3</a></div>
       </article>
-<article class="item" id="nfl-bears">
-        <h3>Bears get Loveland and Thieneman back for the Packers<span class="tag new">Developing · Day 2</span></h3>
-        <p>Tight end Colston Loveland returns after a month and safety Dillon Thieneman cleared concussion protocol. Safety Coby Bryant is out, and Elijah Hicks went on IR. Packers receiver Christian Watson and running back Josh Jacobs have no designation.</p>
-        <div class="src">Sources: <a href="https://chicago.suntimes.com/bears/2026/12/24/bears-packers-injury-report-te-colston-loveland-to-return-coby-bryant-dillon-thieneman-cj-gardner-johnson">Chicago Sun-Times</a><a href="https://x.com/AdamSchefter/status/2136234428246413548">Adam Schefter (X)</a><a href="https://x.com/AdamSchefter/status/2136173578123145727">Adam Schefter (X) 2</a><a href="https://x.com/AdamSchefter/status/2136206101855002866">Adam Schefter (X) 3</a></div>
-      </article>
-<article class="item" id="nfl-christmas">
-        <h3>Broncos hit by illness, Seahawks lose Charbonnet<span class="tag new">Developing · Day 2</span></h3>
-        <p>Five Broncos are ill ahead of the Bills game and tackle Mike McGlinchey is questionable. Seahawks running back Zach Charbonnet is out with a concussion. Rams edge rusher Myles Garrett is questionable with a knee injury.</p>
-        <div class="src">Sources: <a href="https://x.com/AdamSchefter/status/2136100669320765597">Adam Schefter (X)</a><a href="https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/broncos-ot-mike-mcglinchey-is-questionable">Pro Football Talk</a><a href="https://x.com/AdamSchefter/status/2136204349588340904">Adam Schefter (X) 2</a><a href="https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/rams-olb-myles-garrett-questionable">Pro Football Talk 2</a></div>
+<article class="item" id="nfl-injuries">
+        <h3>Lamar Jackson done for season; Malik Willis to have surgery<span class="tag new">New</span></h3>
+        <p>Ravens coach Jesse Minter confirmed Jackson won't play the final two games. Dolphins QB Willis needs core muscle surgery. Bucs LB Josiah Trotter tore his ACL, and Packers' Zaire Franklin is expected to be fined, not suspended, for twisting Kyle Monangai's knee.</p>
+        <div class="src">Sources: <a href="https://x.com/AdamSchefter/status/2137696122626044196">Adam Schefter (X)</a><a href="https://x.com/RapSheet/status/2137668833385295944">Ian Rapoport (X)</a><a href="https://x.com/AdamSchefter/status/2137717032586235959">Adam Schefter (X) 2</a><a href="https://x.com/AdamSchefter/status/2137679827981254809">Adam Schefter (X) 3</a></div>
       </article>
     </div>
 
     <h3 class="sub">In brief</h3>
     <ul class="mbrief">
-      <li>Lions receiver Amon-Ra St. Brown broke a rib; whether he plays Monday vs. the Giants depends on pain tolerance. <div class="src"><a href="https://x.com/AdamSchefter/status/2136214671015182747">Adam Schefter (X)</a></div></li>
-      <li>Jaguars QB Trevor Lawrence cleared concussion protocol and will start Sunday against Dallas. <div class="src"><a href="https://x.com/MikeGarafolo/status/2136184614460829849">Mike Garafolo (X)</a></div></li>
-      <li>Cardinals activated rookie RB Jeremiyah Love and hope he plays Sunday at New Orleans. <div class="src"><a href="https://x.com/AdamSchefter/status/2136195294232490494">Adam Schefter (X)</a></div></li>
+      <li>Jets QB Geno Smith has a low-grade MCL sprain and isn't ruled out vs. the Vikings. <div class="src"><a href="https://x.com/RapSheet/status/2137697811517055295">Ian Rapoport (X)</a></div></li>
     </ul>
-    <p class="src" style="font-size:.85rem">Christmas Day: Packers-Bears noon CT, Bills-Broncos 3:30 PM CT, Rams-Seahawks 7:15 PM CT.</p>
     <h3 class="sub" id="wnba">WNBA &amp; Unrivaled</h3>
     
 
-    <p class="src" style="font-size:.85rem">Offseason. The Valkyries are 2026 champions; Unrivaled is next.</p>
+    <p class="src" style="font-size:.85rem">Offseason. Unrivaled's third season is near, with players preparing and a move to Los Angeles.</p>
     <h3 class="sub" id="tennis">Tennis</h3>
     
 
-    <p class="src" style="font-size:.85rem">Offseason. Jack Draper will miss the Australian Open. Sabalenka, Swiatek, Rybakina and others play The Six exhibition in South Korea Dec. 25 to 27.</p>
+    <p class="src" style="font-size:.85rem">At the Six Kings Slam in Riyadh, Djokovic beat Zverev and Musetti beat Alcaraz; they meet in Wednesday's final. Alcaraz says his right knee needs watching before the Australian Open.</p>
   </section>
 
   <!-- MUSIC -->
   <section class="sec" id="music">
     <div class="sec-head"><h2>Music</h2><span class="label">Hip-hop · R&amp;B · Culture</span></div>
     <div class="items">
-<article class="item" id="music-meek">
-        <h3>Friday releases: Meek Mill's "AK-47" targets DJ Akademiks; Alchemist's <i>Museum of Sound</i> hits streaming<span class="tag new">New</span></h3>
-        <p>Meek Mill dropped "AK-47," a diss aimed at Akademiks, Thursday night. The Alchemist's <i>Museum of Sound</i> EP, with Larry June, 2 Chainz, Earl Sweatshirt, Prodigy and Boldy James, comes to streaming after a limited vinyl release. Nine Vicious' <i>DECARNIN</i> was reportedly submitted to streaming services<span class="tag unconf">Unconfirmed</span>.</p>
-        <div class="src">Sources: <a href="https://www.xxlmag.com/meek-mill-dj-akademiks-diss-track-ak-47/">XXL</a><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTFAwU3BaRThyb2pxQUFOSWlmeGU0ZEplenQ5VmFMZGZ2OC11QXE1V2VfSDc4MVVXR1NRamczUkxmdWRnVDVCMFc2UlFaNmU0Yl9wWkdFS1EyQlVXUm0ydWs5U3BRYkVYQXlBR1lleTlxcDhFcjBJa0ZybDNn?oc=5">HotNewHipHop</a><a href="https://x.com/Kurrco/status/2136087869554933943">Kurrco (X)</a><a href="https://x.com/Kurrco/status/2136287511844454588">Kurrco (X) 2</a></div>
-      </article>
-<article class="item" id="music-ye">
-        <h3>Ye shares wedding footage and teases "All Is Love"<span class="tag new">Developing · Day 5</span></h3>
-        <p>New today: Ye and Bianca Censori posted video from their two-day wedding event, including her tribute to a Sumerian goddess. He teased a song called "All Is Love" during it. A Kurrco post claims a wedding film arrives Dec. 26<span class="tag unconf">Unconfirmed</span>.</p>
-        <div class="src">Sources: <a href="https://x.com/XXL/status/2136232029339480105">XXL Magazine (X)</a><a href="https://www.xxlmag.com/ye-bianca-censori-wedding-video-goddess-tribute/">XXL</a><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5sbnE5RVpiRDJzQUt3ZUdhZjNBZ3NWMHVMOUxrN2JmUjQxS3YtV2dYc05MYTlWYk5mV0NVR1VBaTZkRzB5dXBPWFJRWFFzLURQTTFERk9SYmI3X29SSDVMY1VEaVd6VDR1LUR0bTVNUDNYVXlk?oc=5">HotNewHipHop</a><a href="https://x.com/Kurrco/status/2136253684921114786">Kurrco (X)</a></div>
+<article class="item" id="music-charts">
+        <h3>Mariah Carey spends 26th week at No. 1 as holiday songs take 49 of the Hot 100's top 50<span class="tag new">New</span></h3>
+        <p>Billboard says Christmas music topped both marquee charts at once for the first time since 1958-59. Drake's <i>ICEMAN</i> leads 2026 rap first-week sales at 463K, Kurrco reports, and Jay-Z's Roots Picnic freestyle was Billboard staff's top rap verse.</p>
+        <div class="src">Sources: <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxObXZRbk9xTFRQZjNGNXA3bkNLY3hMUmQzcGoydHBGc1Z1YXpnYlViWWw5MmcyUEdaU2o1YlhNdWNubkROY08xd0xwUDJXV2NoZUJwTGRuUHBuS0ZPWkdwNHNIQmFkLV9rVXUwQlpfbEQyOTctc0JvcS1ZRnRWc3hTdVNwMkNwb05KVWNRR3NQTG5ITlg3V0hj?oc=5">Billboard</a><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQMTVXYm5TQUhYa3VVQi1wczlabHBKSEZtRnppaFcyU1Vna1RaY1hpRkhMeGtLR2JGaUJYZEpuZjNJajFESV91VDJ3M0liVkRxQ1BHOFhHcUhyRTJhOHk3dXRJU29wR1VvM3ZXalpsM3dWWGI1Wk83a2NaTDd3RTF1MjhJN0hKaDAtNWNOQ2xMa0QtMEVvdDNxYjQwam9LalBOblhQakQ2Q1pHMkc0a0JTV09n?oc=5">Billboard 2</a><a href="https://x.com/Kurrco/status/2137628074661364158">Kurrco (X)</a><a href="https://x.com/Kurrco/status/2137640750393237623">Kurrco (X) 2</a></div>
       </article>
 <article class="item" id="music-drake">
-        <h3>Drake wraps 2026 as Genius' top artist and Billboard's top Hot 100 songwriter<span class="tag new">New</span></h3>
-        <p>Drake was Genius' most popular artist of 2026, his first year at No. 1 since 2016. He also finishes as Billboard's top Hot 100 songwriter, with credits on 45 charting songs.</p>
-        <div class="src">Sources: <a href="https://x.com/Kurrco/status/2136338982631854482">Kurrco (X)</a><a href="https://x.com/HotNewHipHop/status/2136148952793633062">HotNewHipHop (X)</a><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE4xUXF5ZHRJOTZzdGhpdjUxZHJNQXZJaVNCLWplMDhzMGFOUmhhamlhQ29ublJUOEI5WUpaR3pzU09kWUp0Yl9wN0cyVFNnbUdpVV9ETEI3WGdaUldXbkUxSlpBaFVBY3E4VmJPZ2Vn?oc=5">HotNewHipHop</a></div>
+        <h3>Drake 'Piece of Me' snippet resurfaces<span class="tag new">New</span></h3>
+        <p>Another snippet of the unreleased song circulated Tuesday, with no release word.</p>
+        <div class="src">Sources: <a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE5mcl9BdW9odzR2c290OTNFX3c2Z183V1gzQ1RfVlVFZW8yTURaU1hndnVlbTkySVE0Mk5TWXBFSWRLblpGV0oxdV81UkJ3T2F2WFlzLU9mM21TZnJsTU5qYU4zT2laT2pTRVdjLUJEOU1fNkhmOEhyVG9fckY?oc=5">HotNewHipHop</a><a href="https://x.com/HotNewHipHop/status/2137921641741213919">HotNewHipHop (X)</a></div>
       </article>
     </div>
 
     <h3 class="sub">In brief</h3>
     <ul class="mbrief">
-      <li>Tragedy Khadafi, a New York rap architect, died at 55, Billboard reports. <div class="src"><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaklVdGRVU085MTZqb0thRXZtLUtZeThfdGRqR2REREN0MU1QR3lMY1pMXzRRYmhwckpXUVpab0t5eng5aC1SNmR0eXVFR24ydzZsbWp2dnN0MlZiSG1iWldKRm5oNWhfOXE3ZFctemFhbEdfd2Q5WTVNMDZwMlZNTmc4NTZhM0xFQ2NmV1VzVFNZVjVPWVU5NWU2UXhTeWt4aUk5N01hOG9VUQ?oc=5">Billboard</a></div></li>
-      <li>Noah Kahan's <i>Live From the Great Divide</i> debuts at No. 1. <div class="src"><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOSU9BdnhGWHdYZDJ0eHhOaHdWdWgtdmhJUEFyRWM0OFFsdWczbW96ZHFMZkl0b2pIX3I5bG03WUc5S0I2MjVEcWl3YlA3QmtFenpTMjhpcThsMU9mcWZZbDhvSldHLUw0YVI1UjZ5blNEREUzUHdTYm50dEFrTGZETEExU1ZVazhsWHBvLWpYRXNrWHFiUi1rdDlmR1RkQzhBN2wyUzFDNmNxRmx3OEVwNnhJUQ?oc=5">Billboard</a></div></li>
-      <li>2 Chainz says two new albums are done for 2027. <div class="src"><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxNTUhybC1zOEZOTHNtTlVMTHVKbGNVVXYzSkpGMmRCaE9YejNBS0k0d3RaWlRxcFI5c3dxc2szM29MbnR1eDFxT1ZveDNfemRPWUNkaWlaRjc4UDVpS3BoRlByazdEVHZaeFhiWUJYMDE4TWtjYnFadHZZSERaSGtKLVB0cUg?oc=5">Billboard</a></div></li>
-      <li>Westside Gunn and Freddie Gibbs traded shots online. <div class="src"><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9LQnZJb1FvcUtIdGhrbWg3b2lIblBGdXY0d1ZnZkdmTGZ1eWxiNUR4dm5zSU5QMlhFbkYxSUgxdFVFdjcxSEt1dzREM3NZaHd2YjZSY2Z2cFlkWUxwd1Vsa0doV2FIRldsZ1RidUUzZWhGX2NIZjBYTE1hSQ?oc=5">HotNewHipHop</a><a href="https://x.com/Kurrco/status/2136302809427689720">Kurrco (X)</a></div></li>
-      <li>Usher, Big Sean and partners pledged $5 million to train young music and live-event workers. <div class="src"><a href="https://www.vibe.com/news/entertainment/usher-big-sean-commit-millions-train-live-event-workers-1235208789/">VIBE</a></div></li>
+      <li>Soulja Boy was booked in Gwinnett County, Ga. on felony drug charges, facing up to 10 years, XXL reports. <div class="src"><a href="https://www.xxlmag.com/soulja-boy-arrested-felony-drug-charges/">XXL</a></div></li>
+      <li>Frank Ocean released his first song in over six years, featuring Taylor Russell. <div class="src"><a href="https://www.xxlmag.com/frank-ocean-new-song-taylor-russell/">XXL</a></div></li>
+      <li>Jay-Z's Super Bowl halftime show is casting field performers at $18.47 an hour, TMZ reports via XXL. <div class="src"><a href="https://x.com/XXL/status/2137652170128265431">XXL Magazine (X)</a></div></li>
     </ul>
   </section>
 
   <!-- CHICAGO -->
   <section class="sec" id="chicago">
     <div class="sec-head"><h2>Chicago</h2><span class="label">Weather · City · Politics · Business</span></div>
-    <div class="status" id="chicago-weather"><b>Weather</b>Now: 19°F (feels like 5°F), clear at Midway at 5:55 AM. Overnight: Partly cloudy, with a low around 21. West southwest wind 15 to 20 mph, with gusts as high as 30 mph.</div>
+    <div class="status" id="chicago-weather"><b>Weather</b>Now: 43°F (feels like 38°F), mostly clear at Midway at 2:55 PM. This Afternoon: Partly sunny. High near 42, with temperatures falling to around 39 in the afternoon. North wind around 10 mph.</div>
     <div class="tbl">
       <table>
         <thead><tr><th>Next 3 days</th><th>High / Low</th><th>Forecast</th><th>Precip.</th></tr></thead>
         <tbody>
-          <tr><td>Christmas Day</td><td class="num">38° / 35°</td><td>Sunny</td><td class="num">0%</td></tr>
-          <tr><td>Saturday</td><td class="num">43° / 33°</td><td>Mostly Cloudy</td><td class="num">48%</td></tr>
-          <tr><td>Sunday</td><td class="num">41° / 29°</td><td>Mostly Sunny</td><td class="num">5%</td></tr>
+          <tr><td>Wednesday</td><td class="num">43° / 33°</td><td>Mostly Sunny</td><td class="num">0%</td></tr>
+          <tr><td>Thursday</td><td class="num">45° / 36°</td><td>Partly Sunny</td><td class="num">0%</td></tr>
+          <tr><td>New Year&#39;s Day</td><td class="num">45° / 38°</td><td>Mostly Cloudy</td><td class="num">9%</td></tr>
         </tbody>
       </table>
     </div>
     <div class="src" style="margin-top:6px">Forecast: <a href="https://forecast.weather.gov/MapClick.php?lat=41.8781&amp;lon=-87.6298">National Weather Service</a></div>
     <div class="items">
 <article class="item" id="chi-budget">
-        <h3>Johnson offers a Christmas Eve budget compromise as a shutdown looms<span class="tag new">Developing · Day 6</span></h3>
-        <p>New today: Mayor Brandon Johnson put forward a compromise Christmas Eve after another budget attempt failed in a heated Council meeting. Details aren't in the material.</p>
-        <p>Crain's also ran an acting CFO's piece on keeping the city from falling to junk credit status.</p>
-        <p class="why"><strong>Why it matters:</strong> A shutdown and a credit downgrade are both live risks.</p>
-        <div class="src">Sources: <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOZ0JKb1RBYjloYnRYYlpGakNrWm9xMmttdjR1dzNhcXJ1UzBjV1p5bzQyQWdZMktTVzcxM25oSE1xQ0c0Ry1WWnQ0UlBEdndzSUc2U1JtUExHcUhtYUtZc2NweTdsLTlCcnhrd0xEZkRMak8zMlBhSEF4WGE1enhwOGViUDlBdkpKSUtwWm1xWWtoMUQzZG5NSkE4YXZnZDBtMTZj?oc=5">Crain&#39;s Chicago Business</a><a href="https://chi.streetsblog.org/2026/12/24/todays-headlines-for-thursday-december-24-3">Streetsblog Chicago</a><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQek9wVEw2c3U1WnBkRmVTZkNvc3ZmSHZpRGJGOEdZZmVZNjVUMGttSW1QYXVfaTlfaS1CYzBYRzZ6UERaZHVackZDNVhVOVVrcWdnb1hod0R2U01DZUVzckRhLU93TWpNN0FWVXphYUpBOTRudnJpLTRmd21PV0xLTWlZUlZHRE9mUFZRbl8yOHdNTUJqSklFd1BCRUdkT1E?oc=5">Crain&#39;s Chicago Business 2</a></div>
+        <h3>Aldermen offer budget compromise hours before tonight's shutdown deadline<span class="tag new">Developing · Day 7</span></h3>
+        <p>New today: Aldermen proposed a compromise that avoids cuts to library and Animal Control funding and adds $15.5 million for homelessness services. The Council must pass a budget by 11:59 PM Tuesday. Services like garbage collection and street sweeping could halt by Friday if not.</p>
+        <p class="why"><strong>Why it matters:</strong> A missed deadline could halt city services.</p>
+        <div class="src">Sources: <a href="https://blockclubchicago.org/2026/12/29/aldermen-propose-budget-compromise-just-hours-before-potential-government-shutdown/">Block Club Chicago</a><a href="https://x.com/BlockClubCHI/status/2137935475214053529">Block Club Chicago (X)</a><a href="https://x.com/Suntimes/status/2137735578011496484">Chicago Sun-Times (X)</a><a href="https://blockclubchicago.org/2026/12/28/no-police-or-garbage-pickup-heres-what-a-government-shutdown-could-mean-for-chicago/">Block Club Chicago 2</a></div>
       </article>
-<article class="item" id="chi-newtrier">
-        <h3>New Trier placed on probation for the rest of the school year<span class="tag new">New</span></h3>
-        <p>The IHSA put New Trier on probation through 2026-27 after an independent review. The material doesn't give the reason.</p>
-        <div class="src">Sources: <a href="https://x.com/chicagotribune/status/2136250989325766964">Chicago Tribune (X)</a></div>
+<article class="item" id="chi-protest">
+        <h3>Hundreds protest Cuba strikes Downtown<span class="tag new">New</span></h3>
+        <p>Hundreds filled Loop streets Monday night over the bombing of a Cuban shipyard. Local Cuban-Americans were split.</p>
+        <div class="src">Sources: <a href="https://x.com/BlockClubCHI/status/2137941943485182016">Block Club Chicago (X)</a><a href="https://blockclubchicago.org/2026/12/29/chicagoans-protest-trumps-bombing-of-cuba/">Block Club Chicago</a><a href="https://chicago.suntimes.com/nation-world/2026/12/28/chicago-area-cuban-americans-react-trump-military-strike">Chicago Sun-Times</a></div>
       </article>
-<article class="item" id="chi-halsted">
-        <h3>Halsted near Chicago Avenue to reopen to walkers, bikes and buses<span class="tag new">New</span></h3>
-        <p>CDOT said Thursday that people could use Halsted near Chicago Avenue again later that day. Streetsblog reports the new Halsted sidewalk bike lanes are almost ready.</p>
-        <div class="src">Sources: <a href="https://chi.streetsblog.org/2026/12/24/another-holiday-miracle-cdot-says-youll-be-able-to-walk-bike-bus-on-halsted-street-near-chicago-avenue-again-later-today">Streetsblog Chicago</a><a href="https://chi.streetsblog.org/2026/12/24/eyes-on-the-street-the-halsted-sidewalk-bike-lanes-are-almost-ready-to-ride">Streetsblog Chicago 2</a></div>
+<article class="item" id="chi-laws">
+        <h3>New Illinois laws take effect Jan. 1<span class="tag new">New</span></h3>
+        <p>Laws cover e-bike safety, rental fees and AI regulation, including safety protocols for large AI developers.</p>
+        <div class="src">Sources: <a href="https://blockclubchicago.org/2026/12/29/new-illinois-laws-for-2027-target-e-bikes-rental-fees-and-more/">Block Club Chicago</a> · Axios AM / PM / Finish Line (newsletter)</div>
       </article>
     </div>
 
     <h3 class="sub">In brief</h3>
     <ul class="mbrief">
-      <li>A man was fatally shot in Jackson Park Thursday evening in the 6400 block of South Richards Drive. <div class="src"><a href="https://chicago.suntimes.com/crime/2026/12/24/1-dead-after-shooting-in-jackson-park">Chicago Sun-Times</a></div></li>
-      <li>Orland Park approved a $19 million downtown park and stormwater project. <div class="src"><a href="https://x.com/chicagotribune/status/2136202765726560350">Chicago Tribune (X)</a></div></li>
-      <li>Artist Robert Lostutter, known for blending human and bird images, died at 86. <div class="src"><a href="https://chicago.suntimes.com/obituaries/2026/12/25/robert-lostutter-chicago-artist-blending-images-humans-birds-dies-86">Chicago Sun-Times</a></div></li>
-      <li>Christmas is breezy and cold, with wind chills of 0 to 10 early. Light snow or a rain-snow mix is possible Saturday night. <div class="src"><a href="https://x.com/NWSChicago/status/2136186016952090948">NWS Chicago (X)</a><a href="https://x.com/NWSChicago/status/2136381562341982264">NWS Chicago (X) 2</a></div></li>
+      <li>Allegiant Air is pulling out of Midway Airport. <div class="src"><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxOYWdUdmJxT1JfNm9STlZ6bkdfalM3Rk9GaHVwZDF1VHJnUTQ3Zno5alpjazJyZm9CcW1RMUUyYTZKRnB6YmNuRDZyUWpZcEg0WVBEMlpjdC1wS1JHd2JmbDUwZ0l2YVczWExHTWUzeTBoc0tmZEdUcmNyU0ZFbjgwdHpDM3NqakM0VVlCVmxkOXQxRXZvbmkxSWFOdzc5OUU?oc=5">Crain&#39;s Chicago Business</a></div></li>
+      <li>Police released photos of two men who beat a Packers fan outside Soldier Field after the Christmas game. <div class="src"><a href="https://x.com/BlockClubCHI/status/2137919134172090621">Block Club Chicago (X)</a></div></li>
+      <li>Dense freezing fog this morning made roads slick. <div class="src"><a href="https://x.com/NWSChicago/status/2137878324080676983">NWS Chicago (X)</a></div></li>
     </ul>
   </section>
 
   <!-- MADRID CORNER -->
   <section class="sec" id="madrid">
-    <div class="sec-head"><h2>Madrid Corner</h2><span class="label">Phrase 7 of 425</span></div>
+    <div class="sec-head"><h2>Madrid Corner</h2><span class="label">Phrase 8 of 425</span></div>
     <div class="madrid">
       <div class="phrase">
         <div class="label">Frase del día</div>
-        <div class="es">Hay que repetir</div>
-        <div class="say">eye keh reh-peh-TEER</div>
-        <div class="en">We have to do this again</div>
-        <p class="note">Literally "one has to repeat." People in Spain say it after a good meal, trip or night out, as in "¡Qué bien lo pasamos! Hay que repetir." It's a casual way to propose doing it again.</p>
+        <div class="es">Me encanta</div>
+        <div class="say">meh en-KAHN-tah</div>
+        <div class="en">I love it</div>
+        <p class="note">"Me encanta" means "I love it," used for food, places or plans. Example: "Me encanta este bar." Use "me encantan" for plurals.</p>
       </div>
     </div>
-    <div class="status"><b>Weather</b>Today: clear, 0–13°C, 0% chance of rain, gusts to 7 km/h. Tomorrow: mostly clear, -1–13°C, 0% chance of rain, gusts to 10 km/h. <span class="src"><a href="https://open-meteo.com/">Open-Meteo</a></span></div>
+    <div class="status"><b>Weather</b>Today: partly cloudy, 3–17°C, 0% chance of rain, gusts to 13 km/h. Tomorrow: fog, 2–12°C, 0% chance of rain, gusts to 29 km/h. <span class="src"><a href="https://open-meteo.com/">Open-Meteo</a></span></div>
 
     <h3 class="sub" id="madrid-news">Madrid en breve · Madrid in brief</h3>
     <ul class="mbrief">
-      <li><b>Nochebuena sends emergency calls up 14% in Madrid</b> The regional 112 logged 1,996 calls, with assaults up almost 300% and accidents up 57%. Samur attended 47 alcohol intoxications.<span class="src"><a href="https://www.abc.es/espana/madrid/suben-300-agresiones-nochebuena-madrid-accidentes-20261225115101-nt.html">ABC Madrid</a><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNUm5walRSejhtVGhwT1NWYzF0UVJFZlhhdW41S0RmeVc1eUNWOXB3Q3JhNENfbGt1Qmt4VXltOVQ2WFhFRzhfcVVuRzdaSjRXU0Nldkx0c1R3MnpXRDlQOVRsNTZ2ZlV6ZnVBS0l5NWwwUUg2T1BWZExGQW90QWRDLVZMaE5waGdrekZSdjdHX0FuVlJhQjM2N0tmM0ZJSjhHWDc1SU83UGJlUXhjQWR6OFNlYnBNdmFzMkttZFJoVno2M2lieTFyUA?oc=5">Madrid Actual</a><a href="https://www.telemadrid.es/noticias/madrid/disparan-atenciones-intoxicaciones-etilicas-durante_1_2893031.html">Telemadrid</a></span></li>
-      <li><b>Madrid tells striking teachers to file grades by Jan. 12</b> A notice to schools, mainly for second-year bachillerato, requires evaluations by then. Teachers quoted by El País call it forcing them to work.<span class="src"><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMmpndjZuT1hsTjBvbXU3QjF3YThwNWp0RHVEVy11NmlQRFBZZGZnSDBYU0lnTEo1dzN0dGJ3X2dkUXJ2ODFQRkhMWEZnR1ZqRjMybEt2VUpPQmc0LS00bjAzZkIyZHAtSTFIUDlDVk1PUDczdG5OcDBoMEpYSGZadEtnZFN5b1g2WVpMNlQ5OW93cEw2QVJvZWtHc3JTbmM1ZXhjbENPbUNIWGRnWTdjWmdBYU9xYXY1NWp6ejBFQXbSAdsBQVVfeXFMTXVQalhkdll2SEFGZk9WOXJ4R3R1dnoyRTl2OUJLUkpJdk9qam1PUzMwSl9wR0V5SzZtTmRhSVVGazJnTVdZZjhEX3BYd25YSHRKWVZCMDFiakY1aEg1QUFtOHRoaWZqSWR2Rm5ST2h0Z2FGYUxsWHVQOUY0OU5BMjRGMktDaVdyTnRoSzM5MTNDemROcFBqdzRqVDktbElwRjJ4emJCcU1ENjcyODZXT0l2WkhtYXNsdlNXUXJKVXJraGlzUnQwdzZ3MDJHUXFTVlBaTGh4UFVnV25F?oc=5">Infobae</a><a href="https://elpais.com/espana/madrid/2026-12-25/nuevo-jarro-de-agua-fria-para-los-profesores-en-huelga-de-madrid-ayuso-les-obliga-a-poner-las-notas-antes-del-12-de-enero.html">El País Madrid</a></span></li>
-      <li><b>Almeida cuts the IBI property tax to 0.4% in the 2027 budget</b> El Español says it is the lowest rate in the city's history and that he has saved residents €1.565 billion since 2019.<span class="src"><a href="https://www.elespanol.com/madrid/capital/20261225/almeida-suma-nueva-bajada-impuestos-ahorrado-madrilenos-millones/1003744503875_0.html">El Español Madrid</a></span></li>
-      <li><b>Ayuso's government approves €426 million more for Quirón and Ribera Salud</b> El País says the spokesperson left it out of the last press conference of 2026.<span class="src"><a href="https://elpais.com/espana/madrid/2026-12-24/el-gobierno-de-ayuso-aprueba-426-millones-mas-para-quiron-y-ribera-salud-y-su-portavoz-lo-omite-en-la-ultima-rueda-de-prensa-del-ano.html">El País Madrid</a></span></li>
-      <li><b>Campazzo breaks a rib and may miss the ACB Clásico</b> The Argentine's recovery time is "to be determined," and he will presumably miss Sunday's game.<span class="src"><a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxPeF9HRW1NM1ZJX1EydDZ1UHZyc1FvbU9iZ1hxVUxmZFliaThHSUtpNVM2elFGRDVEc1lHVUxEV1FfU1Bxc1hMT2UwQUdfTnJ0UzVrN2JmSzFpU3llS1V3bEtRY0x0OFR0RFN0SXB1R0xkZmFGeENFNHNua0Y1ZFRZd2c1OHRDcGJoU2NEYWl4U2p1YWFvMklKRExnanlCTzdpS19kaGh1N1VTcWlmcTBySnNvb0ZMZ1hkSVFKQ2plNENJdnNaQU01VmNzYXVRYXoyVXdnVlV3SQ?oc=5">Madrid Actual</a><a href="https://x.com/telemadrid/status/2136151664897773683">Telemadrid (X)</a></span></li>
-      <li><b>Atlético's "Navidad rojiblanca" runs at the Metropolitano to Jan. 5</b> It has bumper cars on ice and a giant snow globe, with tickets from €18.<span class="src"><a href="https://madridsecreto.co/atletico-madrid-navidad-rojiblanca-entradas-tour-navideno/">Madrid Secreto</a></span></li>
+      <li><b>Feijóo investiture debate set for Jan. 12-13</b> Speaker Álvarez de Toledo scheduled the debate after the King proposed Feijóo, who is expected to win the first vote.<span class="src"><a href="https://www.europapress.es/nacional/noticia-alvarez-toledo-fija-debate-investidura-feijoo-dias-12-13-enero-20261229170431.html">Europa Press Madrid</a><a href="https://www.europapress.es/nacional/noticia-rey-propone-feijoo-candidato-investidura-ser-designado-presidente-gobierno-20261229143515.html">Europa Press Madrid 2</a></span></li>
+      <li><b>Woman strangled in Tetuán hotel dies</b> The 30-year-old was revived and taken to La Paz but died. Telemadrid reports a man was arrested.<span class="src"><a href="https://www.telemadrid.es/noticias/sociedad/fallece-hospital-mujer-estrangulada-madrugada_1_2897398.html">Telemadrid</a><a href="https://www.20minutos.es/madrid/detenido-un-hombre-por-estrangular-dejar-gravemente-herida-una-mujer-un-hotel-madrid_7078608_0.html">20minutos Madrid</a><a href="https://x.com/telemadrid/status/2137898925205901722">Telemadrid (X)</a></span></li>
+      <li><b>Carabanchel stabbing suspect arrested</b> A 33-year-old was found near Plaza de Castilla, accused of homicide in a 32-year-old man's killing.<span class="src"><a href="https://www.eldiario.es/madrid/somos/detenido-presunto-autor-apunalamiento-mortal-hombre-32-anos-carabanchel_1_13763769.html">Somos Madrid (elDiario.es)</a></span></li>
+      <li><b>Court upholds Madrid's terrace ordinance</b> The TSJM rejected neighbourhood group appeals against the new rules.<span class="src"><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPYWd6UHZTeWFwSU00di1qYVpNOGtNcVdlTFlOMDR4cWRSRmQ1Zk9CRkx2dUx3OUdlRVhLdExaZ0xXWElYMGxvUlFiZUx2Wl90amZnRVgtTlNoamVHMUNTUlF6LXl1bU42VVhTMVViNTloVFUzY2xCbmxiYzZNdHowSnp5MnUwNG1vSDZFcW1YMmplRGhXZVhVRUV0enk5Rkl3emN3bzRB?oc=5">Madridiario</a><a href="https://www.eldiario.es/madrid/somos/almeida-salva-nueva-ordenanza-terrazas-madrid-rechazar-justicia-recursos-vecinales_1_13764263.html">Somos Madrid (elDiario.es)</a></span></li>
+      <li><b>Almeida plans ~2,300 homes at old Villaverde factory</b> The plan converts the former Standard Eléctrica site, over 250,000 m2.<span class="src"><a href="https://www.elespanol.com/madrid/capital/20261229/almeida-convertira-antigua-fabrica-abandonada-nuevo-barrio-madrid-viviendas-m2/1003744509352_0.html">El Español Madrid</a><a href="https://www.abc.es/espana/madrid/antigua-megafabrica-villaverde-transformara-nuevo-barrio-22000-20261229012147-nt.html">ABC Madrid</a></span></li>
+      <li><b>Sol security for New Year's Eve</b> Police are deploying for a 14,000-15,000 capacity plaza, with controlled access and clearing at 9 PM.<span class="src"><a href="https://elpais.com/espana/madrid/2026-12-29/780-agentes-para-blindar-la-nochevieja-en-madrid-e-inspeccionar-la-puerta-del-sol-antes-de-fin-de-ano.html">El País Madrid</a><a href="https://www.elmundo.es/madrid/2026/12/29/6b32840ffc6c83e67a8b4590.html">El Mundo Madrid</a></span></li>
     </ul>
 
     <h3 class="sub" id="madrid-strikes">Huelgas · Strikes</h3>
     <ul class="mbrief">
-      <li><b>Teachers' strike goes past two months as grading deadline lands</b> Madrid's striking teachers face the order to file grades before Jan. 12. No new strike dates are in the material.<span class="src"><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMmpndjZuT1hsTjBvbXU3QjF3YThwNWp0RHVEVy11NmlQRFBZZGZnSDBYU0lnTEo1dzN0dGJ3X2dkUXJ2ODFQRkhMWEZnR1ZqRjMybEt2VUpPQmc0LS00bjAzZkIyZHAtSTFIUDlDVk1PUDczdG5OcDBoMEpYSGZadEtnZFN5b1g2WVpMNlQ5OW93cEw2QVJvZWtHc3JTbmM1ZXhjbENPbUNIWGRnWTdjWmdBYU9xYXY1NWp6ejBFQXbSAdsBQVVfeXFMTXVQalhkdll2SEFGZk9WOXJ4R3R1dnoyRTl2OUJLUkpJdk9qam1PUzMwSl9wR0V5SzZtTmRhSVVGazJnTVdZZjhEX3BYd25YSHRKWVZCMDFiakY1aEg1QUFtOHRoaWZqSWR2Rm5ST2h0Z2FGYUxsWHVQOUY0OU5BMjRGMktDaVdyTnRoSzM5MTNDemROcFBqdzRqVDktbElwRjJ4emJCcU1ENjcyODZXT0l2WkhtYXNsdlNXUXJKVXJraGlzUnQwdzZ3MDJHUXFTVlBaTGh4UFVnV25F?oc=5">Infobae</a><a href="https://elpais.com/espana/madrid/2026-12-25/nuevo-jarro-de-agua-fria-para-los-profesores-en-huelga-de-madrid-ayuso-les-obliga-a-poner-las-notas-antes-del-12-de-enero.html">El País Madrid</a></span></li>
-      <li><b>Delivery riders' strike over Christmas and New Year</b> The first national delivery strike calls on about 27,000 salaried riders to stop. El Periódico says it will affect Madrid dinner deliveries over the holidays. Exact days aren't in the material.<span class="src"><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxNWl8zNUJIaF9GVW9EcUY4bG0yVkI1cThzQXVBeGNYRkR2ZzNNbkVxRGpBTFdQd3BvSl9ObDR0d1JYRlBEVW9sY1BodXg5QlduaHBpTDM1TWNpLUp2bEY5a1UxbUVnZEMwWjJ5VlAxRUtTeThTUDNXTmM1MGNjZ0xBcDBUTDUwek9xMHlpOTI3bUFtRU9QdnFBWEhnTUlOZmhuMTRiRExraUMxQzkxZjVPQVdmR2ZSUlBUYzJ3V1RoamJTZ3BLWWc00gHbAUFVX3lxTFAwbExzQVJ0blhyekhlR0dzQUtlTWxSWmN2cXJzUHBrRktZaEFYSk5SLTd2SUNvTWp3Z3FuWS1YdXNXRm15dW0tRTZ2YWVqRGx4MmdnS09QODZLNDNMaDZVMWIxckthdnh6MEdLRzl1ZGtuVWZtZHhEVzRPSDhGYWcxcF9TTGNuOFlXa2g3R3JETDNoN19vMkRWRzVlMk8zdGlLS2tfWFlnQi1Tai1kWWJLcVRZdTdBckRRYnZCWEM4Qmp5ODU4VUxiYlhIWk1tNzNFT00wbVkydVBIcw?oc=5">EL PAÍS</a><a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxPV2pNRFNaZUJpbFU4VzNFeWpfTXMtb3k4anJNZmRvWnlnMFM1ZmF1b0hsWmlyby1MZ01XTkp2dXlUbDBOVUFqYmtRRDcyNGthSEhhTlI4RGEtRzRsNTdYeEMzRTNBNUxwX0lkNlBHbGZGenZob2FjMmVSelhnNkJWbTZfVEU0Z9IBhgFBVV95cUxOcy0wUTVPMEtfN25pV1M5OTMxR3ROZjU0R1dCZ2xZeEE0dm1YWVhPd2lMWUVMblVYc3VxZ1FrelBpUTBOX2tNLU05MXNha3RkcEFObmp0SldyNUNkNEhENjRaejhpS2ljdElGUklwUGhNTlRiYjlMQXZVUTdubFpLY01ZYS1pQQ?oc=5">El Periódico de España</a></span></li>
+      <li><b>Teachers' strike reaches 75 days</b> Madrid teachers marched Monday and say there is no dialogue with Ayuso's government. Regional officials denied insulting strikers after calling them "garrapatas."<span class="src"><a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxQaGF2bU0zcThLQmg0dHpsR2ZTaW8zem4tOGx5S2gwTU1MSmVCQ0VYdDNQMC10NE9lMWtMRW5GWjNaNkwzT3FKY2RQZGZJMnpxNXlvVk9Nb1BSZXAweElTeVNOSk9VVTAzdHJMSlVTVTJiYjZVa08tQkI2NENEWmNjUTlmMU4xcXk3eGp4U0ZZY3YzbWZqMDZJekdSd2QzZ0RXYVQ0YjJEdkgwZDZLRWU3MDN2Y3pjNlUzUllJdw?oc=5">Magisnet</a><a href="https://news.google.com/rss/articles/CBMihgJBVV95cUxPNVp2eG01emk1c3lRRXpYM0Q0Sk8yd1pHZzVXVFlaTFNaMmRwZzZUeU5Neml2a3lZODI3R0ZCQThZLTE2VS1DM2V1QldMZnRmaFJHWHpXZlBpOG5sRXEzMkxjZ0xfM09LRktCQ1JaQ0dhRXRRVzVCUGRlajYzNWsyM0I4QlNkdFBUam90T2pnN3M2bDF2OG5nQnVfMWVpWWhFNmRZOG5OOEkxR1pDUVpiWDFtVTcySDBlLVNURnh0UjVkTDZlU1h4U0hlQThONnZqUmFBazNhYjBTdUlpYmh4azJScVR2OTVraXRHWDZieVN0OFhnSUNhMTlhWHA0anN2eWw0QWln0gGaAkFVX3lxTE10WEJYY1dWR201QzVFTWdudmlrejFwQnRGYVloNDVJTFB5S2QwZ25GRFZzQzNZbFZ6SHU3UlphRW02TDR0dGlvak44dWsxTFVxOG9HaXZQYnFnTkI5b04zRWhONGM0bjFHendQS0EzRlhCenlqdng2REZWQXUwWWNOQUZrZVQxekxJcDRGWThGSTlNeXY2QTNXQlBqVVRMNE5QMkdDaWtKRkEyTVhGSGxqclpoVDM0Nk5TYzRveDhVbDVDY0NocE5OUjEyWmU5bm9LVXBiSXNyRTRKbGVNOTlXaTFVZV91OXJsamRGUXBoNW9na2ZnTkZDU3Q5eUg3aHA2WTk2Y1pqM0hZVHc1c3R0MWh6SFNyck9Vdw?oc=5">EL PAÍS</a><a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxNbTRnWTdkc3plU1ZQMnBTX0NIUHVuMWNSeVFFZEJWT3hvcVZPbWdNbllLdE5QR1dOTkF5S0E4aWF5Z0tUa1ZoYk42Qllyd2UtSmo1TzRHT085M2NKRmNRbl9ZczBUeGtMYmtSLW1ubmdQV3l1OUxQUl9DRjg4eG9TdXY0NVktZjg0VFlScXlMbmNINTJqX1dNc2I3UnFFZ01Od3lKcVF4dTB4c19PZXlXVHNCVklBMnVBcTdfMUdySVh0NG4xMVlJbXVXeFEyazdIRXp3dGszQU9BZ9IB3wFBVV95cUxPYTZHZUJUOWl2TldYOFNHTWVkRVNNdnZDMmMwTVBlTDVmUVI4OUp0enRBT09nWlBDbko4d2RCcWpmTVlxN2V0anEwdG5NMHNxTmhvRUY5MllfbGllbHlleXRXc0ZZU01Hc3NuTGdfRXZKdWxaNTJTVlVPWUdvd2xYQVNBVlJiRkFya0FuaGI2dEVjdHN6S21mc1ZCclZQVk1KQ0ZmRWlHY3VzdDFCbUxTZG00aVVUZ2lKUmhQRktWanQ5dUE1Z0NtQmhkUjlMaS04WS1aQmJ6ZktqMlNEYXhV?oc=5">elDiario.es</a></span></li>
     </ul>
     <div class="status closures" id="madrid-transit"><b>Cortes · Closures and service changes</b>
       <ul>
-        <li><strong>Metro L6:</strong> Closed Dec. 26 to Jan. 4 between Plaza Elíptica and Ciudad Universitaria for tests of new trains, with a free SE6 bus between those stops. <span class="src"><a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxQWEg2Ui1vY2o2Z1RNd252NUUwN2dIdVRDRG93dnJfTUptQm5BYUR3VWxlSTRjdURYUzdLZXUyblhodGtmcnpSVWwzU0xRd2RnZ0c0VndnQVlVRWNxODBqcVRJY3JYN0g3MDZOal80Z1NoQjE0SFZZWHpXWXpUZFExX09mUm1IQQ?oc=5">es por madrid</a><a href="https://www.20minutos.es/madrid/l6-cierra-este-sabado-entre-plaza-eliptica-ciudad-universitaria-no-abrira-hasta-4-enero-un-bus-especial-sustituira-metro_7077517_0.html">20minutos Madrid</a><a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxOenRrQjA0elRjc3N1WmVVU0MxT1pfR2FWOHc5U0huSnhyNjFqMDlURVJURTRZQ3V5cTdqN3ZZOUNjS3pNdlVBRHVlZTZhUmVtemE0SDhWTjNBNkpsd2pXdkFIU2daTERSM3dDeVR6ODdHM3Vza002MHM3Yk5YdjM1MmRhMXdDUjNNdEZVNmduQzZjYnZKdk9KT2p3S2lSZmJZNEl6dlY4NnZYNi1nUWluZWwwNDF1ZDB6bnZCSWJMVlVaYm1VLWZFbWNzQnBWZGs?oc=5">El Confidencial</a></span></li>
+        <li><strong>Cercanías C-5:</strong> Renovation of four tunnels has begun; rail traffic will not be interrupted. <span class="src"><a href="https://www.telemadrid.es/noticias/madrid/c5-cercanias-madrid-comienza-gran-transformacion-renovacion-cuatro-tuneles_1_2896598.html">Telemadrid</a></span></li>
+        <li><strong>EMT buses:</strong> Reroutes for the San Silvestre race start Wednesday, plus New Year's Eve schedule changes. <span class="src"><a href="https://x.com/EMTmadrid/status/2137887512857133470">EMT Madrid (X)</a></span></li>
       </ul>
     </div>
   </section>
@@ -677,9 +618,64 @@ article.item, .mbrief li, .status { overflow-wrap: anywhere; }
   <!-- STORY LOG + ARCHIVE (collapsed) -->
   <section class="log-sec" id="log">
     <details>
-      <summary>Story log · 43 stories</summary>
+      <summary>Story log · 41 stories</summary>
       <div class="inner">
         <p class="note">The next run uses this as a watchlist only. A story runs again only if new reporting inside its own window shows a new development.</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Story</th><th>Section</th><th>Rank</th><th>Days</th><th>Sources</th></tr></thead>
+            <tbody>
+          <tr><td>Madrid corner: &#34;Me encanta&#34;</td><td>Madrid</td><td class="num">–</td><td class="num">1</td><td class="num">0</td></tr>
+          <tr><td>Madrid in brief: Feijóo investiture debate set for Jan. 12-13; Woman strangled in Tetuán hotel dies; Carabanchel stabbing suspect arrested; Court upholds Madrid&#39;s terrace ordinance; Almeida plans ~2,300 homes at old Villaverde factory; Sol security for New Year&#39;s Eve</td><td>Madrid</td><td class="num">–</td><td class="num">1</td><td class="num">12</td></tr>
+          <tr><td>Madrid strikes: Teachers&#39; strike reaches 75 days</td><td>Madrid</td><td class="num">–</td><td class="num">1</td><td class="num">3</td></tr>
+          <tr><td>Madrid closures: Cercanías C-5; EMT buses</td><td>Madrid</td><td class="num">–</td><td class="num">1</td><td class="num">2</td></tr>
+          <tr><td>Tankers hit again in Hormuz as Trump claims &#34;total control&#34;</td><td>Iran</td><td class="num">1</td><td class="num">11</td><td class="num">10</td></tr>
+          <tr><td>Trump says war ends &#34;immediately&#34; with bipartisan unity; Iran sets conditions</td><td>Iran</td><td class="num">2</td><td class="num">11</td><td class="num">8</td></tr>
+          <tr><td>Iran boosts arms and cash to Kataib Hezbollah as Baghdad moves to disarm militias</td><td>Iran</td><td class="num">3</td><td class="num">3</td><td class="num">6</td></tr>
+          <tr><td>Iran and Hezbollah condemn US strikes on Cuba; White House ties Cuba to Iran</td><td>Iran</td><td class="num">4</td><td class="num">1</td><td class="num">4</td></tr>
+          <tr><td>Fallout: Qatar LNG risk, tanker profits, Iran&#39;s economy buckles</td><td>Iran</td><td class="num">5</td><td class="num">11</td><td class="num">6</td></tr>
+          <tr><td>In brief: Iran state TV is airing photos of slain protesters as &#34;martyrs&#34; of a foreign coup, ahead of the Jan. 8-9 anniversary [Opposition-leaning]. Crown Prince Pahlavi called for strikes and civil disobedience. A Saudi airstrike on Mocha killed 28, Houthi health officials say [Opposition-leaning].</td><td>Iran</td><td class="num">–</td><td class="num">1</td><td class="num">3</td></tr>
+          <tr><td>US strikes on Cuba: UN meets, Democrats plan war powers votes</td><td>News</td><td class="num">1</td><td class="num">6</td><td class="num">11</td></tr>
+          <tr><td>Five AI CEOs to testify before Congress Feb. 9</td><td>News</td><td class="num">2</td><td class="num">1</td><td class="num">3</td></tr>
+          <tr><td>Trump says New Year&#39;s ceasefire starts Dec. 31 as Russian strikes continue</td><td>News</td><td class="num">3</td><td class="num">4</td><td class="num">5</td></tr>
+          <tr><td>Gunmen kill at least 34 in Mozambique church attack</td><td>News</td><td class="num">4</td><td class="num">1</td><td class="num">2</td></tr>
+          <tr><td>East Coast storm kills at least three</td><td>News</td><td class="num">5</td><td class="num">1</td><td class="num">2</td></tr>
+          <tr><td>In brief: Congress is sending Trump a bill ending the 1973 ban on supersonic flight over the US. Greece will ban under-15s from social media starting Jan. 1. The Vatican says Pope Leo XIV was gifted a chow chow puppy named Max.</td><td>News</td><td class="num">–</td><td class="num">1</td><td class="num">3</td></tr>
+          <tr><td>Stocks slip as yields climb past 5%</td><td>Markets</td><td class="num">1</td><td class="num">15</td><td class="num">6</td></tr>
+          <tr><td>Brent falls to about $87 but stays elevated on Hormuz attacks</td><td>Markets</td><td class="num">2</td><td class="num">14</td><td class="num">4</td></tr>
+          <tr><td>Trump calls the Fed the nation&#39;s most dangerous enemy; hikes expected</td><td>Markets</td><td class="num">3</td><td class="num">13</td><td class="num">3</td></tr>
+          <tr><td>AI trade: Goldman sees $1.8 trillion spend; memory bearish</td><td>Markets</td><td class="num">4</td><td class="num">5</td><td class="num">4</td></tr>
+          <tr><td>In brief: China is nearing its 25-million-ton US soybean purchase target. Starbucks plans to test pizza-inspired bites and other new food in 2027.</td><td>Markets</td><td class="num">–</td><td class="num">1</td><td class="num">2</td></tr>
+          <tr><td>Anthropic apologizes for hidden Claude Desktop device check, deletes data</td><td>Tech AI</td><td class="num">1</td><td class="num">1</td><td class="num">7</td></tr>
+          <tr><td>Google says attacker stole Gemini 4 code copies from a test environment</td><td>Tech AI</td><td class="num">2</td><td class="num">1</td><td class="num">3</td></tr>
+          <tr><td>Opus 5.6 blocks AI-training work, frustrating safety researchers</td><td>Tech AI</td><td class="num">3</td><td class="num">7</td><td class="num">2</td></tr>
+          <tr><td>OpenAI tells staff to prioritize revenue ahead of a planned 2027 IPO</td><td>Tech AI</td><td class="num">4</td><td class="num">1</td><td class="num">2</td></tr>
+          <tr><td>In brief: MiniMax overhauled its cybersecurity after simulated AI-powered attacks showed penetration speed &#34;far exceeding expectations.&#34; Mistral AI says an intruder accessed some Vibe sandboxes in early November. Israel launched a robotics force as the IDF&#39;s fourth branch, aiming for 1 million drones by end-2028.</td><td>Tech AI</td><td class="num">–</td><td class="num">1</td><td class="num">3</td></tr>
+          <tr><td>Sony&#39;s PlayStation privacy update lets it train AI on your data, with no clear opt-out</td><td>Tech Gaming</td><td class="num">1</td><td class="num">1</td><td class="num">3</td></tr>
+          <tr><td>GTA 6 faces a likeness lawsuit and an ER doctors&#39; complaint</td><td>Tech Gaming</td><td class="num">2</td><td class="num">5</td><td class="num">3</td></tr>
+          <tr><td>In brief: Paradox Interactive reportedly told staff they must use generative AI or face consequences. Warhammer 40,000: Dark Heresy slipped a month. Konami wants &#34;second and third waves&#34; of Silent Hill games.</td><td>Tech Gaming</td><td class="num">–</td><td class="num">1</td><td class="num">3</td></tr>
+          <tr><td>Warriors reportedly land Anthony Davis from Wizards</td><td>Sports</td><td class="num">1</td><td class="num">1</td><td class="num">3</td></tr>
+          <tr><td>Nuggets release DeRozan; Kuminga out 3-4 weeks</td><td>Sports</td><td class="num">2</td><td class="num">5</td><td class="num">3</td></tr>
+          <tr><td>Lions beat Giants 17-10; McCarthy fractures thumb</td><td>Sports</td><td class="num">3</td><td class="num">1</td><td class="num">4</td></tr>
+          <tr><td>Lamar Jackson done for season; Malik Willis to have surgery</td><td>Sports</td><td class="num">4</td><td class="num">1</td><td class="num">4</td></tr>
+          <tr><td>In brief: Celtics beat Cleveland 134-120, ending the Cavs&#39; four-game win streak. Tonight: Heat at Mavericks (7 PM CT), Bucks at Thunder (7 PM CT), Rockets at Lakers (9:30 PM CT). Jets QB Geno Smith has a low-grade MCL sprain and isn&#39;t ruled out vs. the Vikings.</td><td>Sports</td><td class="num">–</td><td class="num">1</td><td class="num">5</td></tr>
+          <tr><td>Mariah Carey spends 26th week at No. 1 as holiday songs take 49 of the Hot 100&#39;s top 50</td><td>Music</td><td class="num">1</td><td class="num">1</td><td class="num">4</td></tr>
+          <tr><td>Drake &#39;Piece of Me&#39; snippet resurfaces</td><td>Music</td><td class="num">2</td><td class="num">1</td><td class="num">2</td></tr>
+          <tr><td>In brief: Soulja Boy was booked in Gwinnett County, Ga. on felony drug charges, facing up to 10 years, XXL reports. Frank Ocean released his first song in over six years, featuring Taylor Russell. Jay-Z&#39;s Super Bowl halftime show is casting field performers at $18.47 an hour, TMZ reports via XXL.</td><td>Music</td><td class="num">–</td><td class="num">1</td><td class="num">3</td></tr>
+          <tr><td>Aldermen offer budget compromise hours before tonight&#39;s shutdown deadline</td><td>Chicago</td><td class="num">1</td><td class="num">7</td><td class="num">4</td></tr>
+          <tr><td>Hundreds protest Cuba strikes Downtown</td><td>Chicago</td><td class="num">2</td><td class="num">1</td><td class="num">3</td></tr>
+          <tr><td>New Illinois laws take effect Jan. 1</td><td>Chicago</td><td class="num">3</td><td class="num">1</td><td class="num">2</td></tr>
+          <tr><td>In brief: Allegiant Air is pulling out of Midway Airport. Police released photos of two men who beat a Packers fan outside Soldier Field after the Christmas game. Dense freezing fog this morning made roads slick.</td><td>Chicago</td><td class="num">–</td><td class="num">1</td><td class="num">3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary>Archive · last 5 briefs</summary>
+      <div class="inner">
+        <p class="note"><b>Brief #50 · Friday, December 25, 2026</b></p>
+        <p class="note">Quick hitters: Trump says the US controls Iran&#39;s oil and Hormuz, warns Tehran it won&#39;t be &#34;around very long&#34; if it misbehaves. · Iranian outlets claim up to 14 tankers have hit mines near Hormuz in 72 hours. · Five killed in an Iraq militia strike the US denies; Baghdad tallies $700 million in tanker losses. · Trump says he&#39;s weighing Cuba action as the WSJ reports options that include targeting regime leaders. · Christmas truce mostly holds in Ukraine; Finland says a downed object was a Russian cruise missile. · S&amp;P 500 logs its highest close since Nov. 13 before the holiday; US markets are closed today. · Trump says he won&#39;t veto the chip export bill; Beijing threatens countermeasures. · AI-driven hacks spread: South Korea&#39;s customs system breached, 860,000 travelers&#39; data exposed. · Anthropic finishes a 14-day pause on using its newest model to build its successors. · Christmas NBA slate starts at 11 AM CT; Knicks lock up Towns for $220 million as DeRozan&#39;s Denver exit looms. · Bears host the Packers at noon CT with Loveland and Thieneman back. · Meek Mill&#39;s &#34;AK-47&#34; targets DJ Akademiks; Ye shares wedding footage. · Johnson floats a Christmas Eve budget compromise as a city shutdown looms. · Madrid orders striking teachers to file grades by Jan. 12; Metro L6 closes Saturday through Jan. 4.</p>
         <div class="tbl">
           <table>
             <thead><tr><th>Story</th><th>Section</th><th>Rank</th><th>Days</th><th>Sources</th></tr></thead>
@@ -730,11 +726,6 @@ article.item, .mbrief li, .status { overflow-wrap: anywhere; }
             </tbody>
           </table>
         </div>
-      </div>
-    </details>
-    <details>
-      <summary>Archive · last 5 briefs</summary>
-      <div class="inner">
         <p class="note"><b>Brief #49 · Thursday, December 24, 2026</b></p>
         <p class="note">Quick hitters: Trump says Iran is &#34;at the end of the line&#34; but there is nothing urgent on a strike. · Iran claims 11 vessels hit mines in two days; a tanker off Oman has casualties. · Qatar and Kuwait condemn an attack on the LNG carrier Al Shamal. · Ukraine and European allies want the 48-hour Christmas truce stretched into January. · A suicide bomber killed at least 19 at a funeral in northwest Pakistan. · US and China extend their trade truce six months; futures edge up. · Core PCE hit 3.4%, and Trump calls Fed hikes &#34;ridiculous.&#34; · OpenAI resumes EIM-1 testing under tighter controls. · METR says Anthropic&#39;s agent monitoring missed 85% of simulated attacks. · Lakers get blown out by Denver and Luka Dončić leaves hurt before the Christmas game. · Eagles-Texans tonight at 7:15 PM CT with Barkley and Milton on injured reserve. · Travis Scott&#39;s &#34;Burn This Sh-- Down&#34; video stars GTA VI&#39;s Lucia actress. · The city edges toward a shutdown after another budget attempt fails. · A blustery, flurry-filled Christmas Eve, then milder weather. · Metro closes at 10 PM tonight; L3 is cut between Lavapiés and Sol.</p>
         <div class="tbl">
@@ -925,65 +916,13 @@ article.item, .mbrief li, .status { overflow-wrap: anywhere; }
             </tbody>
           </table>
         </div>
-        <p class="note"><b>Brief #45 · Sunday, December 20, 2026</b></p>
-        <p class="note">Quick hitters: More tankers burn east of Hormuz while Rubio says oil flows are largely restored and the US is no closer to ending the war. · Tel Aviv protests turn violent as Eisenkot heads to Mar-a-Lago on Tuesday. · Iran shuts government offices Tuesday to save energy as its oil minister admits the blockade is biting. · Senate sends a sweeping college sports overhaul to Trump but blocks the defense bill. · Ukraine hits the Crimean Bridge with about 200 drones and missiles. · Stocks left correction territory Friday, but contrarians say the trend is still down. · OpenAI reportedly faces harsher lender terms even as it weighs a spring IPO. · Anthropic&#39;s block on LLM pretraining research draws pushback from Nvidia. · Iran bans GTA VI over violence and nudity. · NBA strips the Bucks of two first-round picks over the Gary Trent Jr. deal. · Bills beat the Bears 34-28 and clinch the AFC East. · Soulja Boy&#39;s &#34;Kiss Me Thru the Phone&#34; hits 1 billion Spotify streams. · Feds charge ex-Dolton Mayor Tiffany Henyard with embezzling municipal funds. · Near-record warmth Tuesday, then rain, thunder and a sharp drop by Christmas Eve. · 11,000 Santas close streets and divert 14 EMT lines today. · Phrase: &#34;por la tarde&#34;.</p>
-        <div class="tbl">
-          <table>
-            <thead><tr><th>Story</th><th>Section</th><th>Rank</th><th>Days</th><th>Sources</th></tr></thead>
-            <tbody>
-          <tr><td>Madrid corner: &#34;Por la tarde&#34;</td><td>Madrid</td><td class="num">–</td><td class="num">1</td><td class="num">0</td></tr>
-          <tr><td>Madrid in brief: 11,000 Santas close central streets today; Madrid teachers&#39; strike hits 68 days; Metro L9 is cut, and Andalusia trains run late; PP and Vox race to form a government; Cortes open Wednesday; Five hurt in a bar shooting in Latina; Weather: overcast and breezy</td><td>Madrid</td><td class="num">–</td><td class="num">1</td><td class="num">17</td></tr>
-          <tr><td>More tankers burn east of Hormuz as Rubio says flows are mostly back</td><td>Iran</td><td class="num">1</td><td class="num">7</td><td class="num">8</td></tr>
-          <tr><td>Tel Aviv protests turn violent as Eisenkot prepares to meet Trump</td><td>Iran</td><td class="num">2</td><td class="num">5</td><td class="num">11</td></tr>
-          <tr><td>Houthis hit a Jeddah gas company; Hezbollah draws a huge Beirut crowd</td><td>Iran</td><td class="num">3</td><td class="num">3</td><td class="num">8</td></tr>
-          <tr><td>US Navy strain and homeland warnings as Hegseth says munitions will last</td><td>Iran</td><td class="num">4</td><td class="num">2</td><td class="num">10</td></tr>
-          <tr><td>Iran shuts offices Tuesday to save energy as its oil minister admits the blockade bites</td><td>Iran</td><td class="num">5</td><td class="num">5</td><td class="num">11</td></tr>
-          <tr><td>In brief</td><td>Iran</td><td class="num">6</td><td class="num">1</td><td class="num">7</td></tr>
-          <tr><td>Senate sends college sports overhaul to Trump, blocks defense bill</td><td>News</td><td class="num">1</td><td class="num">1</td><td class="num">9</td></tr>
-          <tr><td>Ukraine hits the Crimean Bridge again as Russia strikes seven regions</td><td>News</td><td class="num">2</td><td class="num">1</td><td class="num">4</td></tr>
-          <tr><td>Hundreds arrested as anti-government protests hit France</td><td>News</td><td class="num">3</td><td class="num">1</td><td class="num">2</td></tr>
-          <tr><td>Trump administration moves to deport Somali refugees</td><td>News</td><td class="num">4</td><td class="num">1</td><td class="num">2</td></tr>
-          <tr><td>Trump says his election fraud report was submitted on time</td><td>News</td><td class="num">5</td><td class="num">1</td><td class="num">3</td></tr>
-          <tr><td>In brief</td><td>News</td><td class="num">6</td><td class="num">1</td><td class="num">8</td></tr>
-          <tr><td>Stocks climb out of correction territory; contrarians stay cautious</td><td>Markets</td><td class="num">1</td><td class="num">9</td><td class="num">5</td></tr>
-          <tr><td>OpenAI faces tougher lender terms as it weighs a spring IPO</td><td>Markets</td><td class="num">2</td><td class="num">1</td><td class="num">4</td></tr>
-          <tr><td>Nvidia pushes back on AI limits; chip financing gets complicated</td><td>Markets</td><td class="num">3</td><td class="num">9</td><td class="num">6</td></tr>
-          <tr><td>Brent eased Friday; weekend tanker fires and Houthi strikes put a risk premium back on</td><td>Markets</td><td class="num">4</td><td class="num">8</td><td class="num">7</td></tr>
-          <tr><td>In brief</td><td>Markets</td><td class="num">5</td><td class="num">1</td><td class="num">6</td></tr>
-          <tr><td>Anthropic limits Claude&#39;s use in LLM pretraining research; critics push back</td><td>Tech AI</td><td class="num">1</td><td class="num">1</td><td class="num">5</td></tr>
-          <tr><td>OpenAI claims it solved another Millennium Prize problem</td><td>Tech AI</td><td class="num">2</td><td class="num">1</td><td class="num">1</td></tr>
-          <tr><td>Meta caps staff AI use; Microsoft Copilot growth slows</td><td>Tech AI</td><td class="num">3</td><td class="num">1</td><td class="num">5</td></tr>
-          <tr><td>AI-linked cyber risk keeps spreading</td><td>Tech AI</td><td class="num">4</td><td class="num">2</td><td class="num">7</td></tr>
-          <tr><td>In brief</td><td>Tech AI</td><td class="num">5</td><td class="num">1</td><td class="num">9</td></tr>
-          <tr><td>Iran bans GTA VI over violence and nudity</td><td>Tech Gaming</td><td class="num">1</td><td class="num">1</td><td class="num">5</td></tr>
-          <tr><td>BioShock remake tops 1 million wishlists; Ken Levine is not involved</td><td>Tech Gaming</td><td class="num">2</td><td class="num">1</td><td class="num">3</td></tr>
-          <tr><td>Like a Dragon head apologizes after remarks on female fans</td><td>Tech Gaming</td><td class="num">3</td><td class="num">1</td><td class="num">2</td></tr>
-          <tr><td>Indie sales: Queen&#39;s Domain hits 500,000; Megabonk&#39;s creator revealed</td><td>Tech Gaming</td><td class="num">4</td><td class="num">1</td><td class="num">3</td></tr>
-          <tr><td>In brief</td><td>Tech Gaming</td><td class="num">5</td><td class="num">1</td><td class="num">6</td></tr>
-          <tr><td>NBA punishes the Bucks over the Gary Trent Jr. contract</td><td>Sports</td><td class="num">1</td><td class="num">1</td><td class="num">6</td></tr>
-          <tr><td>Flagg scores 48 as Mavs rout the Bulls; Lakers win in Denver; Mitchell&#39;s season ends</td><td>Sports</td><td class="num">2</td><td class="num">1</td><td class="num">9</td></tr>
-          <tr><td>Bills beat the Bears 34-28, clinch the AFC East</td><td>Sports</td><td class="num">3</td><td class="num">4</td><td class="num">10</td></tr>
-          <tr><td>Eagles eliminated; Sunday slate and Monday night injuries</td><td>Sports</td><td class="num">4</td><td class="num">1</td><td class="num">11</td></tr>
-          <tr><td>Soulja Boy hits 1 billion streams; Eminem RIAA stat circulates</td><td>Music</td><td class="num">1</td><td class="num">1</td><td class="num">3</td></tr>
-          <tr><td>New videos and projects: Jeezy and Metro Boomin, PZ, Travis Scott, Westside Gunn</td><td>Music</td><td class="num">2</td><td class="num">1</td><td class="num">6</td></tr>
-          <tr><td>Legal: Fredo Bang must testify in YNW Melly retrial; Chrisean Rock sued</td><td>Music</td><td class="num">3</td><td class="num">2</td><td class="num">3</td></tr>
-          <tr><td>In brief</td><td>Music</td><td class="num">4</td><td class="num">1</td><td class="num">3</td></tr>
-          <tr><td>Feds charge ex-Dolton Mayor Tiffany Henyard with embezzling municipal funds</td><td>Chicago</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
-          <tr><td>Near-record warmth Tuesday, then rain, thunder and a hard drop by Christmas Eve</td><td>Chicago</td><td class="num">2</td><td class="num">2</td><td class="num">3</td></tr>
-          <tr><td>Former Cook County Sheriff Michael Sheahan dies at 83</td><td>Chicago</td><td class="num">3</td><td class="num">1</td><td class="num">3</td></tr>
-          <tr><td>Mayoral race: candidates&#39; tax records; Pritzker&#39;s pension push</td><td>Chicago</td><td class="num">4</td><td class="num">1</td><td class="num">2</td></tr>
-          <tr><td>In brief</td><td>Chicago</td><td class="num">5</td><td class="num">1</td><td class="num">6</td></tr>
-            </tbody>
-          </table>
-        </div>
       </div>
     </details>
   </section>
-
   <section class="feedback" id="feedback">
     <h3 class="sub">Comments</h3>
     <form action="https://github.com/natebrooks94/morning-brief/issues/new" method="get" target="_blank" rel="noreferrer">
-      <input type="hidden" name="title" value="Brief feedback: #50, Friday, December 25, 2026">
+      <input type="hidden" name="title" value="Brief feedback: #54, Tuesday, December 29, 2026">
       <label for="fb">What should be different? More of something, less of something, a mistake, a source to add.</label>
       <textarea id="fb" name="body" rows="4" maxlength="1500" required></textarea>
       <button type="submit">Send</button>
